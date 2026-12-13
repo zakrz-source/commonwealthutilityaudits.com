@@ -1,29 +1,31 @@
 // Utility waste estimator (home page).
-// All the assumptions live in ASSUMPTIONS below. Change them there and nowhere else.
-// See "Estimator assumptions" in 060 MARKETING/POSITIONING - Dec 2026.md.
+// Every number shown comes from ASSUMPTIONS below, and each one is sourced on the page.
+// Don't add a figure here without a public source for it.
+// See "Home page: waste estimator" in 060 MARKETING/POSITIONING - Dec 2026.md.
 
 (function () {
   "use strict";
 
   const ASSUMPTIONS = {
-    // Share of annual utility spend lost to each kind of waste, as [low, high].
-    rates: {
-      billing: [0.01, 0.03], // billing errors, duplicate or wrong charges, late fees, taxes on exempt accounts
-      rates:   [0.02, 0.04], // wrong rate schedule, demand set too high, supply price above market
-      usage:   [0.03, 0.08], // leaks, equipment left running, usage drifting up unnoticed
-    },
-    // How much of that waste is likely still there, given who checks the bills today.
-    practice: { none: 1.0, glance: 0.85, detail: 0.6 },
-    // Years of past billing errors that can often still be claimed back.
-    lookbackYears: 2,
-    // Per-type notes shown under the result. These describe the building type, not the visitor's buildings.
+    // Berkeley Lab (Mills 2009): median whole-building energy savings of 16% when the
+    // operating problems in 643 existing commercial buildings were found and fixed.
+    // The page says this is applied to the whole utility bill as a rough guide.
+    wasteShare: 0.16,
+    // Why each type loses money. Plain reasons, no numbers.
     typeNotes: {
-      apartments: "Common in apartment portfolios: hidden water leaks, and sewer charged on water that never reaches the sewer.",
-      office:     "Common in office portfolios: demand charges set by one bad month, and systems running nights and weekends.",
-      senior:     "Common in senior living and healthcare: round-the-clock loads that creep up, and accounts billed on the wrong rate.",
-      hotel:      "Common in hotel portfolios: heavy hot-water and laundry use, and paying for full occupancy in slow months.",
-      retail:     "Common in retail and branch portfolios: closed or idle sites still billed, and many small accounts nobody reviews.",
-      mixed:      "Common in mixed portfolios: dozens of accounts on different rates, with nobody owning the whole picture.",
+      apartments: "<strong>In apartment buildings,</strong> water is often the biggest drain: running toilets and pipe leaks in units nobody reports, and sewer charges billed on water that never reaches the sewer, such as irrigation.",
+      office:     "<strong>In offices,</strong> the usual culprits are heating, cooling and lighting running nights and weekends, and demand charges set by a single bad hour.",
+      senior:     "<strong>In senior living and healthcare,</strong> buildings run around the clock, so a small settings problem runs around the clock too.",
+      hotel:      "<strong>In hotels,</strong> hot water, laundry and kitchens run hard, and rooms are heated and cooled whether or not they're booked.",
+      retail:     "<strong>In retail and branch portfolios,</strong> many small accounts mean nobody looks closely at any one of them, and closed or idle sites can keep running up charges.",
+      mixed:      "<strong>In a mixed portfolio,</strong> dozens of accounts on different rates and schedules mean nobody sees the whole picture.",
+      other:      "<strong>Across any portfolio,</strong> the more accounts and buildings there are, the easier it is for one problem to hide among the rest.",
+    },
+    // Tied to "Who checks the bills today?" Reasons only, no numbers.
+    practiceNotes: {
+      none:   "Right now nobody checks the bills, so a wrong charge can repeat for months before anyone notices.",
+      glance: "A total can look normal while a wrong charge or the wrong rate sits inside it.",
+      detail: "A detailed review catches many billing errors, but it rarely shows usage creeping up, which is where the number above comes from.",
     },
   };
 
@@ -95,34 +97,27 @@
 
   function calculate() {
     const spend = annualSpend();
-    const factor = ASSUMPTIONS.practice[value("practice")] ?? 1;
-    const buildings = parseInt(value("buildings"), 10) || 5;
-    const out = { cats: {}, low: 0, high: 0 };
-    for (const [cat, [lo, hi]] of Object.entries(ASSUMPTIONS.rates)) {
-      const low = spend * lo * factor;
-      const high = spend * hi * factor;
-      out.cats[cat] = { low, high };
-      out.low += low;
-      out.high += high;
-    }
-    out.perBuilding = ((out.low + out.high) / 2) / buildings;
-    out.lookback = out.cats.billing.high * ASSUMPTIONS.lookbackYears;
-    out.typeNote = ASSUMPTIONS.typeNotes[value("type")] || "";
-    return out;
+    const buildings = parseFloat(value("buildings")) || 1;
+    const total = spend * ASSUMPTIONS.wasteShare;
+    return {
+      spend,
+      total,
+      perMonth: total / 12,
+      perBuilding: total / buildings,
+      typeNote: ASSUMPTIONS.typeNotes[value("type")] || ASSUMPTIONS.typeNotes.other,
+      practiceNote: ASSUMPTIONS.practiceNotes[value("practice")] || "",
+    };
   }
 
   function render(r) {
-    $('[data-out="low"]').textContent = money(r.low);
-    $('[data-out="high"]').textContent = money(r.high);
-    $('[data-out="perBuilding"]').textContent = money(r.perBuilding);
-    $('[data-out="lookback"]').textContent = money(r.lookback);
-    $('[data-out="typeNote"]').textContent = r.typeNote;
-    const maxHigh = Math.max(...Object.values(r.cats).map((c) => c.high));
-    for (const [cat, c] of Object.entries(r.cats)) {
-      const li = $(`[data-cat="${cat}"]`);
-      li.querySelector(".cat-amt").textContent = `${money(c.low)} to ${money(c.high)}`;
-      li.querySelector(".cat-bar span").style.width = `${(c.high / maxHigh) * 100}%`;
-    }
+    const set = (key, text) => { $(`[data-out="${key}"]`).textContent = text; };
+    set("total", money(r.total));
+    set("total2", money(r.total));
+    set("perMonth", money(r.perMonth));
+    set("perBuilding", money(r.perBuilding));
+    set("spend", usd.format(Math.round(r.spend)));
+    set("practiceNote", r.practiceNote);
+    $('[data-out="typeNote"]').innerHTML = r.typeNote; // fixed strings from ASSUMPTIONS only
   }
 
   // Format the number as the visitor types (commas), keeping k/m shorthand.

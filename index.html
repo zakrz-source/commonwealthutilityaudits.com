@@ -72,6 +72,7 @@
           <div class="choice-group">
             <p class="group-label" id="bldg-label">How many buildings?</p>
             <div class="choices" role="radiogroup" aria-labelledby="bldg-label">
+              <label><input type="radio" name="buildings" value="2.5"> 1–4</label>
               <label><input type="radio" name="buildings" value="7" checked> 5–9</label>
               <label><input type="radio" name="buildings" value="16"> 10–24</label>
               <label><input type="radio" name="buildings" value="50"> 25–99</label>
@@ -87,6 +88,7 @@
               <label><input type="radio" name="type" value="hotel"> Hotels</label>
               <label><input type="radio" name="type" value="retail"> Retail or branches</label>
               <label><input type="radio" name="type" value="mixed"> A mix</label>
+              <label><input type="radio" name="type" value="other"> Other</label>
             </div>
           </div>
           <div class="est-nav">
@@ -111,21 +113,38 @@
 
         <!-- Result -->
         <div class="est-result" data-step="result" hidden tabindex="-1">
-          <p class="result-kicker">Estimated utility waste</p>
-          <p class="result-total"><span data-out="low"></span> to <span data-out="high"></span> <span class="per">a year</span></p>
-          <p class="result-sub">About <span data-out="perBuilding"></span> per building, every year it goes unchecked.</p>
+          <p class="result-kicker">What buildings like yours typically waste</p>
+          <p class="result-total">About <span data-out="total"></span> <span class="per">a year</span></p>
+          <p class="result-sub">That's roughly <span data-out="perMonth"></span> a month, or <span data-out="perBuilding"></span> per building each year.</p>
 
-          <ul class="breakdown">
-            <li data-cat="billing"><span class="cat-name">Billing errors and charges that shouldn't be there</span><span class="cat-bar"><span></span></span><span class="cat-amt"></span></li>
-            <li data-cat="rates"><span class="cat-name">The wrong rate or supply price</span><span class="cat-bar"><span></span></span><span class="cat-amt"></span></li>
-            <li data-cat="usage"><span class="cat-name">Usage waste nobody notices: leaks, equipment left running, slow drift</span><span class="cat-bar"><span></span></span><span class="cat-amt"></span></li>
-          </ul>
+          <div class="result-block">
+            <h3>How we got this number</h3>
+            <p class="math"><span data-out="spend"></span> a year &times; 16% &asymp; <span data-out="total2"></span></p>
+            <p>Berkeley Lab, a U.S. Department of Energy national laboratory, studied 643 commercial buildings. When the operating problems in the existing buildings were found and fixed, whole-building energy use fell by a median of 16%. Half the buildings saved more than that, and half saved less.<sup><a href="#src-1">1</a></sup> We apply that 16% to your whole utility bill as a rough guide.</p>
+            <p>That's a cautious figure. The EPA's ENERGY STAR program says that of the energy used by commercial buildings and industrial plants, often up to 30 percent or more is wasted through inefficiency.<sup><a href="#src-2">2</a></sup></p>
+          </div>
 
-          <p class="result-claim">Billing errors from the last 24 months can often still be claimed back: up to <strong data-out="lookback"></strong>.</p>
-          <p class="result-type" data-out="typeNote"></p>
+          <div class="result-block">
+            <h3>Why the money goes missing</h3>
+            <p><strong>Equipment and settings drift.</strong> Heating and cooling run at the same time, controls slip out of calibration, and schedules keep systems running when nobody is there. Berkeley Lab's study recorded more than 10,000 problems like these.<sup><a href="#src-1">1</a></sup></p>
+            <p><strong>Nobody sees it happen.</strong> The same study found these problems are often invisible to the people running and owning the building. The bill still arrives every month, a little higher, and it looks normal.</p>
+            <p><strong>Water leaks.</strong> On average, leaks account for more than 6 percent of a facility's total water use, according to the EPA.<sup><a href="#src-3">3</a></sup></p>
+            <p data-out="typeNote"></p>
+          </div>
+
+          <div class="result-block">
+            <h3>Not included: billing errors and wrong rates</h3>
+            <p>We can't estimate these honestly without seeing your bills, so they are not in the number above. Whatever they are, they come on top. <span data-out="practiceNote"></span></p>
+          </div>
 
           <p class="result-cta"><a class="button" href="/start/">Get your real number: a free check on one building</a></p>
-          <p class="fine">This is an estimate from typical ranges for commercial buildings, not from your bills. The free check gives you the real figure.</p>
+          <p class="fine">This estimate comes from published research on commercial buildings, not from your bills. The free check looks at what is actually happening in yours.</p>
+
+          <ol class="sources">
+            <li id="src-1">Lawrence Berkeley National Laboratory, <a href="https://escholarship.org/content/qt1wj273zg/qt1wj273zg.pdf" rel="noopener" target="_blank"><cite>Building Commissioning: A Golden Opportunity for Reducing Energy Costs and Greenhouse Gas Emissions</cite></a> (E. Mills, 2009).</li>
+            <li id="src-2">U.S. EPA ENERGY STAR, <a href="https://www.energystar.gov/buildings/about-us" rel="noopener" target="_blank"><cite>About ENERGY STAR for Commercial Buildings</cite></a>.</li>
+            <li id="src-3">U.S. EPA WaterSense, <a href="https://www.epa.gov/watersense/getting-started" rel="noopener" target="_blank"><cite>Getting Started</cite></a> (commercial and institutional facilities).</li>
+          </ol>
           <p><button type="button" class="link-button" data-restart>Start over</button></p>
         </div>
       </form>
