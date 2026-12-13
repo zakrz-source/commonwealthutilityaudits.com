@@ -9,6 +9,7 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/estimator.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -24,8 +25,111 @@
   </header>
 
   <main>
-    <h1>Home</h1>
-    <p class="placeholder">Placeholder: Hero, the core promise, proof, how it works in brief, and the call to action.</p>
+    <section class="hero">
+      <h1>Recover five to six figures of annual utility waste.</h1>
+      <p class="lede">We catch waste before it costs you.</p>
+      <p><a class="button" href="#estimate">Estimate your waste</a></p>
+      <p class="placeholder">Placeholder hero: wording from the positioning brief, design to come.</p>
+    </section>
+
+    <section class="estimator" id="estimate" aria-labelledby="est-title">
+      <h2 id="est-title">How much is your portfolio leaving on the table?</h2>
+      <p class="est-intro">Three quick questions. A rough figure is fine.</p>
+
+      <noscript><p>This estimator needs JavaScript. <a href="/start/">Get a free check</a> for your real number instead.</p></noscript>
+
+      <form id="estimator" class="est-form" novalidate hidden>
+        <p class="est-progress" aria-live="polite">Step <span data-step-now>1</span> of 3</p>
+
+        <!-- Step 1: spend -->
+        <fieldset class="est-step" data-step="1">
+          <legend>What do your buildings spend on utilities?</legend>
+          <p class="hint" id="spend-hint">Electric, gas, water and sewer combined, across every building.</p>
+          <div class="spend-row">
+            <label class="money">
+              <span class="visually-hidden">Utility spend in dollars</span>
+              <span aria-hidden="true">$</span>
+              <input id="spend" name="spend" type="text" inputmode="numeric" autocomplete="off" placeholder="500,000" aria-describedby="spend-hint spend-error">
+            </label>
+            <span class="period">
+              <label><input type="radio" name="period" value="year" checked> a year</label>
+              <label><input type="radio" name="period" value="month"> a month</label>
+            </span>
+          </div>
+          <p class="quick-picks"><span>Or pick one (a year):</span>
+            <button type="button" data-pick="250000">$250K</button>
+            <button type="button" data-pick="500000">$500K</button>
+            <button type="button" data-pick="1000000">$1M</button>
+            <button type="button" data-pick="2500000">$2.5M</button>
+          </p>
+          <p class="error" id="spend-error" role="alert"></p>
+          <div class="est-nav"><button type="button" class="button" data-next>Next</button></div>
+        </fieldset>
+
+        <!-- Step 2: portfolio -->
+        <fieldset class="est-step" data-step="2" hidden>
+          <legend>Tell us about the portfolio</legend>
+          <div class="choice-group">
+            <p class="group-label" id="bldg-label">How many buildings?</p>
+            <div class="choices" role="radiogroup" aria-labelledby="bldg-label">
+              <label><input type="radio" name="buildings" value="7" checked> 5–9</label>
+              <label><input type="radio" name="buildings" value="16"> 10–24</label>
+              <label><input type="radio" name="buildings" value="50"> 25–99</label>
+              <label><input type="radio" name="buildings" value="150"> 100+</label>
+            </div>
+          </div>
+          <div class="choice-group">
+            <p class="group-label" id="type-label">Mostly what kind?</p>
+            <div class="choices" role="radiogroup" aria-labelledby="type-label">
+              <label><input type="radio" name="type" value="apartments" checked> Apartments</label>
+              <label><input type="radio" name="type" value="office"> Offices</label>
+              <label><input type="radio" name="type" value="senior"> Senior living or healthcare</label>
+              <label><input type="radio" name="type" value="hotel"> Hotels</label>
+              <label><input type="radio" name="type" value="retail"> Retail or branches</label>
+              <label><input type="radio" name="type" value="mixed"> A mix</label>
+            </div>
+          </div>
+          <div class="est-nav">
+            <button type="button" class="link-button" data-back>Back</button>
+            <button type="button" class="button" data-next>Next</button>
+          </div>
+        </fieldset>
+
+        <!-- Step 3: current practice -->
+        <fieldset class="est-step" data-step="3" hidden>
+          <legend>Who checks the bills today?</legend>
+          <div class="choices stacked" role="radiogroup" aria-label="Who checks the bills today?">
+            <label><input type="radio" name="practice" value="none" checked> Nobody really. They get paid as they come in.</label>
+            <label><input type="radio" name="practice" value="glance"> Someone looks at the totals.</label>
+            <label><input type="radio" name="practice" value="detail"> Someone reviews each bill in detail.</label>
+          </div>
+          <div class="est-nav">
+            <button type="button" class="link-button" data-back>Back</button>
+            <button type="submit" class="button">See my estimate</button>
+          </div>
+        </fieldset>
+
+        <!-- Result -->
+        <div class="est-result" data-step="result" hidden tabindex="-1">
+          <p class="result-kicker">Estimated utility waste</p>
+          <p class="result-total"><span data-out="low"></span> to <span data-out="high"></span> <span class="per">a year</span></p>
+          <p class="result-sub">About <span data-out="perBuilding"></span> per building, every year it goes unchecked.</p>
+
+          <ul class="breakdown">
+            <li data-cat="billing"><span class="cat-name">Billing errors and charges that shouldn't be there</span><span class="cat-bar"><span></span></span><span class="cat-amt"></span></li>
+            <li data-cat="rates"><span class="cat-name">The wrong rate or supply price</span><span class="cat-bar"><span></span></span><span class="cat-amt"></span></li>
+            <li data-cat="usage"><span class="cat-name">Usage waste nobody notices: leaks, equipment left running, slow drift</span><span class="cat-bar"><span></span></span><span class="cat-amt"></span></li>
+          </ul>
+
+          <p class="result-claim">Billing errors from the last 24 months can often still be claimed back: up to <strong data-out="lookback"></strong>.</p>
+          <p class="result-type" data-out="typeNote"></p>
+
+          <p class="result-cta"><a class="button" href="/start/">Get your real number: a free check on one building</a></p>
+          <p class="fine">This is an estimate from typical ranges for commercial buildings, not from your bills. The free check gives you the real figure.</p>
+          <p><button type="button" class="link-button" data-restart>Start over</button></p>
+        </div>
+      </form>
+    </section>
   </main>
 
   <footer class="site-footer">
