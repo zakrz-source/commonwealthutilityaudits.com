@@ -373,13 +373,3 @@ sup a { text-decoration: none; padding-inline: .1em; }
 .founder { display: grid; grid-template-columns: 220px 1fr; gap: 36px; align-items: start; }
 .founder img { width: 220px; height: 220px; object-fit: cover; border: 1px solid var(--rule); }
 @media (max-width: 900px) { .founder { grid-template-columns: 1fr; } .founder img { width: 160px; height: 160px; } }
-.cta-band:has(.founder-quote) { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px 64px; align-items: center; }
-.founder-quote { margin: 0; padding-left: 32px; border-left: 1px solid rgba(255,255,255,.2); }
-.founder-quote blockquote { margin: 0 0 18px; font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.45; color: #fff; }
-.founder-quote figcaption { display: flex; align-items: center; gap: 14px; font-size: 14px; color: rgba(255,255,255,.75); }
-.founder-quote figcaption img { width: 56px; height: 56px; object-fit: cover; border-radius: 50%; border: 2px solid rgba(255,255,255,.8); }
-.founder-quote strong { display: block; color: #fff; font-size: 16px; }
-@media (max-width: 900px) {
-  .cta-band:has(.founder-quote) { grid-template-columns: 1fr; }
-  .founder-quote { padding: 24px 0 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.2); }
-}
