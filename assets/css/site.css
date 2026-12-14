@@ -126,15 +126,23 @@ p.prose { margin: 0 0 16px; }
 .cta-band .button { background: var(--gold-light); color: var(--navy-2); border-color: var(--gold-light); font-size: 17px; padding: 16px 26px; font-weight: 700; }
 .cta-band .button:hover { background: #F1E3B8; }
 
-/* sample monthly note: CUA exhibit */
-.sample-note { margin: 0; max-width: 46rem; border: 1px solid var(--rule); background: var(--paper); padding: 22px 24px; }
-.sample-note figcaption { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 12px; }
-.sample-note table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
-.sample-note th, .sample-note td { padding: 9px 6px; border-bottom: 1px solid var(--rule); text-align: left; font-weight: 400; vertical-align: top; }
-.sample-note th span { display: block; font-size: 13.5px; color: var(--ink-2); }
+/* sample monthly note: the live CUA site's exhibit, table left, reading right */
+.sample-note { margin: 0; border: 1px solid var(--rule); background: var(--paper); padding: 26px 28px; display: grid; grid-template-columns: 1.1fr .9fr; grid-template-areas: "cap note" "tbl note"; gap: 0 40px; align-items: start; }
+.section:nth-of-type(even) .sample-note { background: var(--bg); }
+.sample-note figcaption { grid-area: cap; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); line-height: 1.7; margin-bottom: 8px; }
+.sample-note figcaption strong { font-weight: 600; }
+.sample-note table { grid-area: tbl; border-collapse: collapse; width: 100%; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+.sample-note th, .sample-note td { padding: 11px 8px; border-bottom: 1px solid var(--rule); text-align: left; font-weight: 400; vertical-align: top; }
+.sample-note th span { display: inline; }
+.sample-note th span::before { content: " \00B7  "; }
 .sample-note td { text-align: right; white-space: nowrap; font-weight: 600; padding-left: 16px; }
-.sample-note tfoot th, .sample-note tfoot td { font-weight: 700; border-bottom: 3px double var(--ink); background: var(--gold-soft); }
-.note-text { margin-top: 16px; font-size: 15.5px; color: var(--ink-2); }
+.sample-note tr.hi th, .sample-note tr.hi td { background: var(--gold-soft); font-weight: 700; }
+.sample-note tfoot th, .sample-note tfoot td { font-weight: 700; border-bottom: 3px double var(--ink); }
+.note-text { grid-area: note; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+.note-text .cap { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; line-height: 1.7; margin: 0 0 8px; }
+.note-text p { margin: 0; }
+.note-text b { color: var(--pen); font-weight: 700; }
+@media (max-width: 900px) { .sample-note { grid-template-columns: 1fr; grid-template-areas: "cap" "tbl" "note"; } .note-text { margin-top: 22px; } }
 
 /* FAQ */
 .faq { max-width: 62ch; }
