@@ -151,33 +151,21 @@
           <div class="result-block">
             <h3>How we got this number</h3>
             <p class="math"><span data-out="spend"></span> a year &times; 16% &asymp; <span data-out="total2"></span></p>
-            <p>Berkeley Lab, a U.S. Department of Energy national laboratory, studied 643 commercial buildings. When the operating problems in the existing buildings were found and fixed, whole-building energy use fell by a median of 16%. Half the buildings saved more than that, and half saved less.<sup><a href="#src-1">1</a></sup> We apply that 16% to your whole utility bill as a rough guide.</p>
-            <p>That's a cautious figure. The EPA's ENERGY STAR program says that of the energy used by commercial buildings and industrial plants, often up to 30 percent or more is wasted through inefficiency.<sup><a href="#src-2">2</a></sup></p>
+            <p>When Berkeley Lab studied 643 commercial buildings, finding and fixing their operating problems cut energy use by a median of 16%.<sup><a href="#src-1">1</a></sup> We apply that to your whole utility bill as a rough guide. It's cautious: the EPA says buildings often waste up to 30% or more of their energy.<sup><a href="#src-2">2</a></sup></p>
           </div>
 
           <div class="result-block">
             <h3>What that's worth in building value</h3>
-            <p>When the owner pays the utilities, every dollar of waste removed is a dollar added to net operating income. Buildings are valued on that income: a cap rate is net operating income divided by the price paid.<sup><a href="#src-4">4</a></sup></p>
             <p class="cap-row"><label for="cap">Your cap rate</label> <input id="cap" type="text" inputmode="decimal" value="6" size="4" aria-describedby="cap-note"> %</p>
             <p class="math" aria-live="polite"><span data-out="total3"></span> a year &divide; <span data-out="capPct"></span> &asymp; <span data-out="assetValue"></span> of building value</p>
-            <p class="fine" id="cap-note">6% is only a starting example, not a market figure. Put in the cap rate you use for your own buildings. If tenants pay their own utilities, savings go to them instead.</p>
+            <p class="fine" id="cap-note">Value is NOI divided by the cap rate,<sup><a href="#src-4">4</a></sup> and owner-paid waste removed is NOI added. 6% is only an example; use your own. If tenants pay the utilities, the savings go to them.</p>
           </div>
 
           <div class="result-block">
-            <h3>Why the money goes missing</h3>
-            <p><strong>Equipment and settings drift.</strong> Heating and cooling run at the same time, controls slip out of calibration, and schedules keep systems running when nobody is there. Berkeley Lab's study recorded more than 10,000 problems like these.<sup><a href="#src-1">1</a></sup></p>
-            <p><strong>Nobody sees it happen.</strong> The same study found these problems are often invisible to the people running and owning the building. The bill still arrives every month, a little higher, and it looks normal.</p>
-            <p><strong>Water leaks.</strong> On average, leaks account for more than 6 percent of a facility's total water use, according to the EPA.<sup><a href="#src-3">3</a></sup></p>
-            <p data-out="typeNote"></p>
+            <h3>Why it goes unnoticed</h3>
+            <p>Equipment drifts, runs when nobody is there and leaks go unreported, and none of it shows as a line on the bill.<sup><a href="#src-1">1</a></sup> Leaks alone average over 6% of a facility's water use.<sup><a href="#src-3">3</a></sup> <span data-out="typeNote"></span></p>
+            <p class="fine">Not included: billing errors and wrong rates. We can't estimate those honestly without your bills, so they come on top. <span data-out="practiceNote"></span></p>
           </div>
-
-          <div class="result-block">
-            <h3>Not included: billing errors and wrong rates</h3>
-            <p>We can't estimate these honestly without seeing your bills, so they are not in the number above. Whatever they are, they come on top. <span data-out="practiceNote"></span></p>
-          </div>
-
-          <p class="result-cta"><a class="button" href="/start/">Book a strategy call</a></p>
-          <p class="fine">This estimate comes from published research on commercial buildings, not from your bills. On the call we set up a free check on one of your buildings to see what is actually happening in yours.</p>
 
           <ol class="sources">
             <li id="src-1">Lawrence Berkeley National Laboratory, <a href="https://escholarship.org/content/qt1wj273zg/qt1wj273zg.pdf" rel="noopener" target="_blank"><cite>Building Commissioning: A Golden Opportunity for Reducing Energy Costs and Greenhouse Gas Emissions</cite></a> (E. Mills, 2009).</li>

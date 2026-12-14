@@ -13,13 +13,13 @@
     wasteShare: 0.16,
     // Why each type loses money. Plain reasons, no numbers.
     typeNotes: {
-      apartments: "<strong>In apartment buildings,</strong> water is often the biggest drain: running toilets and pipe leaks in units nobody reports, and sewer charges billed on water that never reaches the sewer, such as irrigation.",
-      office:     "<strong>In offices,</strong> the usual culprits are heating, cooling and lighting running nights and weekends, and demand charges set by a single bad hour.",
-      senior:     "<strong>In senior living and healthcare,</strong> buildings run around the clock, so a small settings problem runs around the clock too.",
-      hotel:      "<strong>In hotels,</strong> hot water, laundry and kitchens run hard, and rooms are heated and cooled whether or not they're booked.",
-      retail:     "<strong>In retail and branch portfolios,</strong> many small accounts mean nobody looks closely at any one of them, and closed or idle sites can keep running up charges.",
-      mixed:      "<strong>In a mixed portfolio,</strong> dozens of accounts on different rates and schedules mean nobody sees the whole picture.",
-      other:      "<strong>Across any portfolio,</strong> the more accounts and buildings there are, the easier it is for one problem to hide among the rest.",
+      apartments: "In apartments, water is often the biggest drain: unreported leaks in units, and sewer billed on water that never reaches the sewer.",
+      office:     "In offices, it's usually systems running nights and weekends, and demand charges set by one bad hour.",
+      senior:     "In senior living and healthcare, buildings run around the clock, so a small problem does too.",
+      hotel:      "In hotels, it's hot water, laundry and kitchens, and rooms heated or cooled whether booked or not.",
+      retail:     "Across retail and branch sites, nobody looks closely at any one small account, and idle sites keep running up charges.",
+      mixed:      "In a mixed portfolio, dozens of accounts on different rates mean nobody sees the whole picture.",
+      other:      "The more buildings and accounts there are, the easier it is for one problem to hide among the rest.",
     },
     // Tied to "Who checks the bills today?" Reasons only, no numbers.
     // Asset value: no market cap rate is assumed. The visitor's own cap rate is used;
@@ -31,7 +31,7 @@
     practiceNotes: {
       none:   "Right now nobody checks the bills, so a wrong charge can repeat for months before anyone notices.",
       glance: "A total can look normal while a wrong charge or the wrong rate sits inside it.",
-      detail: "A detailed review catches many billing errors, but it rarely shows usage creeping up, which is where the number above comes from.",
+      detail: "A detailed review catches many billing errors, but rarely usage creeping up, which is where the number above comes from.",
     },
   };
 
@@ -137,7 +137,7 @@
     set("perBuilding", r.perBuilding);
     set("spend", usd.format(Math.round(r.spend)));
     set("practiceNote", r.practiceNote);
-    $('[data-out="typeNote"]').innerHTML = r.typeNote; // fixed strings from ASSUMPTIONS only
+    set("typeNote", r.typeNote);
     lastTotal = r.total;
     lastResult = r;
     renderAsset();
