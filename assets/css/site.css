@@ -84,3 +84,44 @@ sup a { text-decoration: none; padding-inline: .1em; }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
 .cap-row input { font: inherit; width: 4.5rem; padding: .4rem .5rem; border: 1px solid var(--text); border-radius: 4px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Copy sections (wireframe) ---------- */
+.hero-sub { max-width: 40rem; margin: 0 0 1.5rem; }
+.page-lede { font-size: 1.25rem; max-width: 40rem; margin: 0 0 2rem; }
+main > h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; margin: 0 0 .75rem; }
+.section { border-top: 1px solid var(--line); padding-block: 2.5rem; }
+.section h2 { font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; margin: 0 0 1rem; max-width: 32ch; }
+.prose { max-width: 42rem; }
+.prose p { margin: 0 0 1rem; }
+.outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+.outcomes h3, .steps h3 { font-size: 1.1rem; margin: 0 0 .35rem; }
+.outcomes p, .steps p { margin: 0; }
+.table-wrap { overflow-x: auto; }
+.compare { border-collapse: collapse; width: 100%; min-width: 40rem; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: .75rem; border-bottom: 1px solid var(--line); }
+.compare thead th { font-size: .9rem; color: var(--muted); }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: block; font-weight: 700; font-size: 1.5rem; margin-bottom: .25rem; }
+.step-num { font-weight: 700; font-size: 1.5rem; margin: 0; }
+.cta-band { border: 1px solid var(--text); padding: 2rem; margin-top: 2.5rem; }
+.cta-band h2 { font-size: clamp(1.3rem, 3vw, 1.75rem); margin: 0 0 1rem; }
+.cta-band p { margin: 0; }
+.sample-note { margin: 0; max-width: 42rem; border: 1px solid var(--line); padding: 1.25rem; }
+.sample-note figcaption { font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
+.sample-note table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.sample-note th, .sample-note td { padding: .6rem 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: top; }
+.sample-note th span { display: block; font-size: .85rem; color: var(--muted); }
+.sample-note td { text-align: right; white-space: nowrap; padding-left: 1rem; }
+.sample-note tfoot th, .sample-note tfoot td { font-weight: 700; border-bottom: 0; }
+.note-text { margin-top: 1rem; }
+.faq { max-width: 42rem; }
+.faq details { border-bottom: 1px solid var(--line); padding: .75rem 0; }
+.faq summary { font-weight: 600; cursor: pointer; }
+.faq p { margin: .5rem 0 0; }
+.price-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; margin-bottom: 1rem; }
+.price-card { border: 1px solid var(--line); padding: 1.5rem; }
+.price-card.main { border-color: var(--text); }
+.price-card h2 { margin: 0 0 .5rem; font-size: 1.4rem; }
+.price-label { font-size: .9rem; color: var(--muted); margin: 0 0 .25rem; }
+.price { font-size: 1.25rem; font-weight: 700; margin: 0 0 .75rem; }
