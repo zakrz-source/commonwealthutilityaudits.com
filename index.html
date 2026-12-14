@@ -7,35 +7,44 @@
   <meta name="description" content="Monthly utility diagnostics for asset managers and owners of five or more commercial buildings. Recover five to six figures of annual utility waste, starting with a free check of one building.">
   <!-- PRE-LAUNCH: remove this noindex line from every page at launch -->
   <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/estimator.js" defer></script>
 </head>
 <body>
+  <div class="topbar"><div class="wrap"><span>Built for asset managers and owners of five or more commercial buildings.</span><a href="mailto:zak@commonwealthutilityaudit.com">zak@commonwealthutilityaudit.com</a></div></div>
   <header class="site-header">
-    <a class="brand" href="/">Meter &amp; Margin</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="/how-it-works/">How it works</a></li>
-        <li><a href="/pricing/">Pricing</a></li>
-        <li><a href="/about/">About</a></li>
-      </ul>
-    </nav>
-    <a class="cta" href="/start/">Book a strategy call</a>
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/img/mark.svg" alt="" width="44" height="44"><span>Meter &amp; Margin<small>Monthly utility diagnostics</small></span></a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/how-it-works/">How it works</a></li>
+          <li><a href="/pricing/">Pricing</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </nav>
+      <a class="cta" href="/start/">Book a strategy call</a>
+    </div>
   </header>
 
   <main>
     <section class="hero">
+      <img src="/assets/img/hero.jpg" alt="" width="2000" height="1500" fetchpriority="high">
       <h1>Recover five to six figures of annual utility waste.</h1>
       <p class="lede">We catch waste before it costs you.</p>
       <p class="hero-sub">Monthly utility diagnostics for asset managers and owners of five or more commercial buildings. We find the waste hiding in your operating expenses, stop it before it repeats, and get back money the utilities owe you. It starts with a free check of one building.</p>
       <p class="hero-actions"><a class="button" href="/start/">Book a strategy call</a> <a href="#estimate">Estimate your waste</a></p>
-      <ul class="proof-strip">
-        <li><strong>Independent.</strong> We sell no energy and take no commissions from utilities or suppliers.</li>
-        <li><strong>Free to start.</strong> The first building is checked at no cost, whatever we find.</li>
-        <li><strong>In dollars.</strong> Every finding comes with what it costs you a year, and the reasoning behind it.</li>
-      </ul>
     </section>
+
+    <ul class="proof-strip" aria-label="Why us">
+      <li><strong>Independent.</strong> We sell no energy and take no commissions from utilities or suppliers.</li>
+      <li><strong>Free to start.</strong> The first building is checked at no cost, whatever we find.</li>
+      <li><strong>In dollars.</strong> Every finding comes with what it costs you a year, and the reasoning behind it.</li>
+    </ul>
 
     <section class="estimator" id="estimate" aria-labelledby="est-title">
       <h2 id="est-title">How much is your portfolio leaving on the table?</h2>
@@ -326,8 +335,15 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span data-year></span> Commonwealth Utility Audit LLC. Not affiliated with any utility or energy supplier.</p>
-    <p><a href="/privacy/">Privacy</a></p>
+    <div class="wrap cols">
+      <div><p class="f-brand"><img src="/assets/img/mark.svg" alt="" width="40" height="40">Meter &amp; Margin</p></div>
+      <div><h4>Pages</h4><a href="/how-it-works/">How it works</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></div>
+      <div><h4>Contact</h4><a href="/start/">Book a strategy call</a><a href="mailto:zak@commonwealthutilityaudit.com">zak@commonwealthutilityaudit.com</a></div>
+    </div>
+    <div class="wrap legal">
+      <p>&copy; <span data-year></span> Commonwealth Utility Audit LLC. Not affiliated with any utility or energy supplier.</p>
+      <p>Photograph: Rosslyn Twin Towers, Dclemens1971, CC BY 4.0, via Wikimedia Commons.</p>
+    </div>
   </footer>
 </body>
 </html>
