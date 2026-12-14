@@ -21,14 +21,14 @@
         <li><a href="/about/">About</a></li>
       </ul>
     </nav>
-    <a class="cta" href="/start/">Free bill check</a>
+    <a class="cta" href="/start/">Book a strategy call</a>
   </header>
 
   <main>
     <section class="hero">
       <h1>Recover five to six figures of annual utility waste.</h1>
       <p class="lede">We catch waste before it costs you.</p>
-      <p><a class="button" href="#estimate">Estimate your waste</a></p>
+      <p class="hero-actions"><a class="button" href="/start/">Book a strategy call</a> <a href="#estimate">Estimate your waste</a></p>
       <p class="placeholder">Placeholder hero: wording from the positioning brief, design to come.</p>
     </section>
 
@@ -36,7 +36,7 @@
       <h2 id="est-title">How much is your portfolio leaving on the table?</h2>
       <p class="est-intro">Three quick questions. A rough figure is fine.</p>
 
-      <noscript><p>This estimator needs JavaScript. <a href="/start/">Get a free check</a> for your real number instead.</p></noscript>
+      <noscript><p>This estimator needs JavaScript. <a href="/start/">Book a strategy call</a> and we'll work out your real number instead.</p></noscript>
 
       <form id="estimator" class="est-form" novalidate hidden>
         <p class="est-progress" aria-live="polite">Step <span data-step-now>1</span> of 3</p>
@@ -125,6 +125,14 @@
           </div>
 
           <div class="result-block">
+            <h3>What that's worth in building value</h3>
+            <p>When the owner pays the utilities, every dollar of waste removed is a dollar added to net operating income. Buildings are valued on that income: a cap rate is net operating income divided by the price paid.<sup><a href="#src-4">4</a></sup></p>
+            <p class="cap-row"><label for="cap">Your cap rate</label> <input id="cap" type="text" inputmode="decimal" value="6" size="4" aria-describedby="cap-note"> %</p>
+            <p class="math" aria-live="polite"><span data-out="total3"></span> a year &divide; <span data-out="capPct"></span> &asymp; <span data-out="assetValue"></span> of building value</p>
+            <p class="fine" id="cap-note">6% is only a starting example, not a market figure. Put in the cap rate you use for your own buildings. If tenants pay their own utilities, savings go to them instead.</p>
+          </div>
+
+          <div class="result-block">
             <h3>Why the money goes missing</h3>
             <p><strong>Equipment and settings drift.</strong> Heating and cooling run at the same time, controls slip out of calibration, and schedules keep systems running when nobody is there. Berkeley Lab's study recorded more than 10,000 problems like these.<sup><a href="#src-1">1</a></sup></p>
             <p><strong>Nobody sees it happen.</strong> The same study found these problems are often invisible to the people running and owning the building. The bill still arrives every month, a little higher, and it looks normal.</p>
@@ -137,13 +145,14 @@
             <p>We can't estimate these honestly without seeing your bills, so they are not in the number above. Whatever they are, they come on top. <span data-out="practiceNote"></span></p>
           </div>
 
-          <p class="result-cta"><a class="button" href="/start/">Get your real number: a free check on one building</a></p>
-          <p class="fine">This estimate comes from published research on commercial buildings, not from your bills. The free check looks at what is actually happening in yours.</p>
+          <p class="result-cta"><a class="button" href="/start/">Book a strategy call</a></p>
+          <p class="fine">This estimate comes from published research on commercial buildings, not from your bills. On the call we set up a free check on one of your buildings to see what is actually happening in yours.</p>
 
           <ol class="sources">
             <li id="src-1">Lawrence Berkeley National Laboratory, <a href="https://escholarship.org/content/qt1wj273zg/qt1wj273zg.pdf" rel="noopener" target="_blank"><cite>Building Commissioning: A Golden Opportunity for Reducing Energy Costs and Greenhouse Gas Emissions</cite></a> (E. Mills, 2009).</li>
             <li id="src-2">U.S. EPA ENERGY STAR, <a href="https://www.energystar.gov/buildings/about-us" rel="noopener" target="_blank"><cite>About ENERGY STAR for Commercial Buildings</cite></a>.</li>
             <li id="src-3">U.S. EPA WaterSense, <a href="https://www.epa.gov/watersense/getting-started" rel="noopener" target="_blank"><cite>Getting Started</cite></a> (commercial and institutional facilities).</li>
+            <li id="src-4">CBRE, <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" rel="noopener" target="_blank"><cite>U.S. Cap Rate Survey H1 2026</cite></a>, which defines a cap rate as the ratio of stabilized net operating income to the acquisition price.</li>
           </ol>
           <p><button type="button" class="link-button" data-restart>Start over</button></p>
         </div>

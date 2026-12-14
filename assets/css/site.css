@@ -81,3 +81,6 @@ sup a { text-decoration: none; padding-inline: .1em; }
 .sources { font-size: .85rem; color: var(--muted); max-width: 44rem; padding-left: 1.25rem; margin: 1.5rem 0 1rem; }
 .sources li { margin-bottom: .35rem; }
 .sources li:target { background: #fff6d6; }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+.cap-row input { font: inherit; width: 4.5rem; padding: .4rem .5rem; border: 1px solid var(--text); border-radius: 4px; font-variant-numeric: tabular-nums; }

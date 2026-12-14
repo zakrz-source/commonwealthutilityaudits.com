@@ -22,6 +22,9 @@
       other:      "<strong>Across any portfolio,</strong> the more accounts and buildings there are, the easier it is for one problem to hide among the rest.",
     },
     // Tied to "Who checks the bills today?" Reasons only, no numbers.
+    // Asset value: no market cap rate is assumed. The visitor's own cap rate is used;
+    // the field starts at 6% and the page says that's only an example.
+    // Value = NOI / cap rate (definition cited to CBRE's cap rate survey on the page).
     practiceNotes: {
       none:   "Right now nobody checks the bills, so a wrong charge can repeat for months before anyone notices.",
       glance: "A total can look normal while a wrong charge or the wrong rate sits inside it.",
@@ -41,6 +44,8 @@
   const stepNow = $("[data-step-now]");
   const progress = $(".est-progress");
   let current = 1;
+  let lastTotal = 0;
+  const capInput = $("#cap");
 
   const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
@@ -118,7 +123,25 @@
     set("spend", usd.format(Math.round(r.spend)));
     set("practiceNote", r.practiceNote);
     $('[data-out="typeNote"]').innerHTML = r.typeNote; // fixed strings from ASSUMPTIONS only
+    lastTotal = r.total;
+    renderAsset();
   }
+
+  // Building value of the waste: yearly total / the visitor's cap rate.
+  function renderAsset() {
+    const set = (key, text) => { $(`[data-out="${key}"]`).textContent = text; };
+    const cap = parseFloat((capInput.value || "").replace(/[%\s]/g, ""));
+    set("total3", money(lastTotal));
+    if (!isFinite(cap) || cap < 1 || cap > 20) {
+      set("capPct", "your cap rate");
+      set("assetValue", "(enter a cap rate between 1 and 20%)");
+      return;
+    }
+    set("capPct", cap + "%");
+    set("assetValue", money(lastTotal / (cap / 100)));
+  }
+  capInput.addEventListener("input", renderAsset);
+  capInput.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
 
   // Format the number as the visitor types (commas), keeping k/m shorthand.
   spendInput.addEventListener("input", () => {
