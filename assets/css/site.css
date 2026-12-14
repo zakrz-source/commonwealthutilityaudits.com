@@ -155,3 +155,6 @@ main > h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; margin: 0 0
 .lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
 .lead-actions .fine { margin: 0; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Proof strip under the hero (wireframe) ---------- */
+.proof-strip { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem 1.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; font-size: .95rem; }
