@@ -373,3 +373,11 @@ sup a { text-decoration: none; padding-inline: .1em; }
 .founder { display: grid; grid-template-columns: 220px 1fr; gap: 36px; align-items: start; }
 .founder img { width: 220px; height: 220px; object-fit: cover; border: 1px solid var(--rule); }
 @media (max-width: 900px) { .founder { grid-template-columns: 1fr; } .founder img { width: 160px; height: 160px; } }
+
+/* ---------- Privacy policy ---------- */
+.policy { max-width: 70ch; }
+.policy h2 { font-size: 24px; margin: 36px 0 12px; color: var(--ink); }
+.policy h2:first-of-type { margin-top: 28px; }
+.policy ul { margin: 0 0 16px; padding-left: 22px; }
+.policy li { margin-bottom: 10px; }
+.policy strong { color: var(--ink); }
