@@ -38,6 +38,7 @@
       <p class="lede">We catch waste before it costs you.</p>
       <p class="hero-sub">Monthly utility diagnostics for asset managers and owners of five or more commercial buildings. We find the waste hiding in your operating expenses, stop it before it repeats, and get back money the utilities owe you. It starts with a free check of one building.</p>
       <p class="hero-actions"><a class="button" href="/start/">Book a strategy call</a> <a href="#estimate">Estimate your waste</a></p>
+      <p class="cta-terms">30 minutes &middot; a free check of one building &middot; findings in 7 days &middot; no obligation</p>
     </section>
 
     <ul class="proof-strip" aria-label="Why us">
@@ -134,7 +135,7 @@
           <div class="lead-box" id="lead">
             <div class="lead-ask">
               <h3>Want your real number?</h3>
-              <p>This is an estimate from published research. Leave your details and we'll set up a free check on one of your buildings to find what's actually there. No charge, whatever we find.</p>
+              <p>This is an estimate from published research. Leave your details, then pick a time for a 30-minute call to set up a free check on one of your buildings and find what's actually there. No charge, whatever we find.</p>
               <div class="lead-fields">
                 <label>Name <input name="lead_name" type="text" autocomplete="name" required></label>
                 <label>Work email <input name="lead_email" type="email" autocomplete="email" required></label>
@@ -155,10 +156,15 @@
               <p class="lead-actions"><button type="button" class="button" data-lead-send>Get my free check</button> <span class="fine">or <a href="/start/">book a strategy call</a> now</span></p>
               <p class="fine">We use your details only to follow up on this estimate. They're never sold or shared.</p>
             </div>
-            <div class="lead-thanks" hidden tabindex="-1">
+            <div class="lead-thanks" data-variant="book" hidden tabindex="-1">
+              <h3>Thanks, <span data-out="leadFirst"></span>. Now pick a time.</h3>
+              <p>Thirty minutes on your portfolio, and we'll choose the building for your free check. The video link and calendar invite arrive by email as soon as you book. Use the same email you gave us, <b data-out="leadEmail"></b>.</p>
+              <iframe class="cal" title="Choose a time" src="about:blank" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0C7C_rmK6PnFPe3idReu416mCkkZJoupc2wR74HRot3Gb8uwu7GjXzcVYRXA-wOV0l2Dc4OuOA?gv=true"></iframe>
+              <p class="fine">Calendar not loading? <a href="https://calendar.app.google/ARdrcK2zyBEz45zH8" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+            </div>
+            <div class="lead-thanks" data-variant="later" hidden tabindex="-1">
               <h3>Thanks, <span data-out="leadFirst"></span>.</h3>
-              <p>We'll email you within one business day to set up the free check. If you'd rather pick a time now, book a strategy call.</p>
-              <p><a class="button" href="/start/">Book a strategy call</a></p>
+              <p>Monthly diagnostics is built for owners with five or more buildings, so we'll email you within one business day with what we can do for a portfolio your size.</p>
             </div>
           </div>
 
@@ -192,58 +198,39 @@
       </form>
     </section>
 
-    <section class="section cause" aria-labelledby="cause-title">
-      <div class="cause-intro">
-        <h2 id="cause-title">Your bill gives you the total. We give you the cause.</h2>
-        <div class="prose">
-          <p>Every month, each building's costs are set against the same month last year and the change is split into its causes: the calendar, how much the building used, the price it paid, and how efficiently it used power. Each one is stated in dollars. You see at a glance what is the market, what is the building, and what is worth fixing, while it is still one bill and not twelve.</p>
-          <p>It needs nothing installed and nothing from your team. It works from the bills your utilities already send.</p>
-        </div>
-      </div>
-      <figure class="cause-panel">
-        <figcaption class="cause-label"><strong>Illustrative example.</strong> Invented figures for an office building's electric bills, to show the format. Not a client's bills.</figcaption>
-        <div class="table-wrap">
-          <table>
-          <thead>
-            <tr class="group"><th scope="col">This year against last year</th><th scope="col">Jun</th><th scope="col">Jul</th><th scope="col">Aug</th><th scope="col">Sep</th></tr>
-          </thead>
+    <section class="section" aria-labelledby="cause-title">
+      <h2 id="cause-title">Your bill gives you the total. We give you the cause.</h2>
+      <p class="prose">Every month, each building's bill is set against the same month last year and the change is split into its causes, each in dollars: what is the calendar, what is the market, and what is the building. It needs nothing installed and nothing from your team.</p>
+      <figure class="sample-note">
+        <figcaption><strong>Illustrative example.</strong> The figures are invented to show the format. They are not a client's bill. Office building, August electric bill against last August.</figcaption>
+        <table>
           <tbody>
-            <tr class="lead"><th scope="row">Total bill</th><td>&minus;$277</td><td>+$22</td><td>+$742</td><td>&minus;$1,953</td></tr>
-            <tr class="sub"><th scope="row">Change in percent</th><td>&minus;1%</td><td>0%</td><td>+3%</td><td>&minus;8%</td></tr>
-            <tr><th scope="row">Billing days</th><td>+3%</td><td>&minus;3%</td><td>+3%</td><td>&minus;3%</td></tr>
-            <tr><th scope="row">Usage per day</th><td>+2%</td><td>+2%</td><td>+1%</td><td>&minus;1%</td></tr>
-            <tr><th scope="row">All-in price per kWh</th><td>&minus;6%</td><td>+1%</td><td>&minus;2%</td><td>&minus;4%</td></tr>
+            <tr><th scope="row">Two more billing days (32 against 30)<span>the calendar</span></th><td>+$2,050</td></tr>
+            <tr><th scope="row">Supply price per kWh down 6%<span>the market, set by your contract</span></th><td>&minus;$1,500</td></tr>
+            <tr><th scope="row">Usage per day up 4%<span>the building</span></th><td>+$1,190</td></tr>
+            <tr class="hi"><th scope="row">Delivery cost per kWh up 22%<span>the building: peak demand rose while usage barely moved</span></th><td>+$4,500</td></tr>
           </tbody>
-          <tbody>
-            <tr class="group"><th scope="rowgroup" colspan="5">Delivery: the utility's charge to bring power to the building</th></tr>
-            <tr class="lead"><th scope="row">Delivery cost</th><td>+$273</td><td class="flag">+$1,677</td><td>+$1,452</td><td>&minus;$54</td></tr>
-            <tr class="sub"><th scope="row">Change in percent</th><td>+4%</td><td class="flag">+20%</td><td>+17%</td><td>&minus;1%</td></tr>
-            <tr><th scope="row">Delivery price per kWh</th><td>&minus;1%</td><td>+21%</td><td>+12%</td><td>+4%</td></tr>
-            <tr class="lf"><th scope="row">Peak efficiency, this year</th><td>67%</td><td>55%</td><td>57%</td><td>66%</td></tr>
-            <tr class="lf"><th scope="row">Peak efficiency, last year</th><td>68%</td><td>70%</td><td>69%</td><td>67%</td></tr>
-          </tbody>
-          <tbody>
-            <tr class="group"><th scope="rowgroup" colspan="5">Supply: the power itself, priced by your contract</th></tr>
-            <tr class="lead"><th scope="row">Supply cost</th><td>&minus;$550</td><td>&minus;$1,655</td><td>&minus;$710</td><td>&minus;$1,899</td></tr>
-            <tr class="sub"><th scope="row">Change in percent</th><td>&minus;4%</td><td>&minus;9%</td><td>&minus;4%</td><td>&minus;12%</td></tr>
-            <tr><th scope="row">Supply price per kWh</th><td>&minus;8%</td><td>&minus;8%</td><td>&minus;8%</td><td>&minus;8%</td></tr>
-          </tbody>
-          </table>
-        </div>
-        <div class="cause-read">
-          <p><strong>What it shows:</strong> in July the total bill barely moved, up $22. Underneath, delivery charges rose $1,677, or 20%, because the building's peak efficiency fell from 70% to 55%. It was hitting a much higher peak for about the same amount of use, which raises the price of every kWh delivered. A cheaper supply contract, down $1,655, hid it. The bill never said so.</p>
-          <p>Flagged on the July bill. By September, with the equipment schedules corrected, peak efficiency was back to 66% and delivery costs were flat on last year.</p>
-          <p class="fine"><strong>Peak efficiency</strong> (load factor) compares a building's average power use with its highest peak. The lower it falls, the more the building pays for capacity it rarely uses.</p>
+          <tfoot>
+            <tr><th scope="row">Change in the August bill</th><td>+$6,240</td></tr>
+          </tfoot>
+        </table>
+        <div class="note-text">
+          <p class="cap">What the note says</p>
+          <p>Of a <b>$6,240</b> increase, only <b>$550</b> is the calendar and the market. The other <b>$5,690</b> is the building. Usage barely moved, but the building hit a much higher peak, which raises the price of every kWh delivered. That's the pattern of equipment starting together or running against each other, usually after a controls or schedule change. We've asked the site team to check the equipment schedules this month; fixing it is worth about <b>$4,500 a month</b> to NOI.</p>
         </div>
       </figure>
+      <div class="cta-inline">
+        <a class="button" href="/start/">Book a strategy call</a>
+        <p class="cta-terms">30 minutes &middot; a free check of one building &middot; findings in 7 days &middot; no obligation</p>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="problem-title">
       <h2 id="problem-title">Utilities get paid. They rarely get managed.</h2>
       <div class="prose">
-        <p>Utilities are one of the few operating expense lines nobody actively manages. Rent gets underwritten, leases get negotiated and service contracts go out to bid, but utility bills just get approved and paid. The budget is often last year's number plus a bit, and when actuals come in over it, the explanation is the weather.</p>
-        <p>Some of that movement really is the weather, or the market price. The rest is the building: a leak, equipment running through the night, an account on the wrong rate, a charge that shouldn't be there at all. None of it shows up as a line on the bill. Site teams see the equipment but not the bills; asset managers see the total but not the cause. Across five, ten or fifty buildings, what falls into that gap comes straight out of NOI.</p>
-        <p>It isn't a lack of effort on your team's part. Bills arrive on different dates, cover different numbers of days and sit on different rates, and supply and delivery are often billed by two different companies. From one month to the next the totals never compare like for like, so a real problem looks exactly like weather or price. You only see it against each building's own history, set out the same way every month.</p>
+        <p>Utilities are one of the few operating expense lines nobody actively manages. Rent gets underwritten and service contracts go out to bid, but utility bills just get approved and paid. When actuals come in over budget, the explanation is the weather.</p>
+        <p>Some of it is the weather or the market. The rest is the building: a leak, equipment running through the night, an account on the wrong rate, a charge that shouldn't be there. None of it shows up as a line on the bill, and because no two bills cover the same days or rates, a real problem looks exactly like weather or price. Across five, ten or fifty buildings, it comes straight out of NOI.</p>
+        <p>So we check every bill as it arrives. A problem found at a year-end review has already been paid for a dozen times; we stop it on the first or second bill, inside the same quarter. We can't stop a utility from making a mistake. We can stop you from paying for it twice.</p>
       </div>
     </section>
 
@@ -293,13 +280,6 @@
       <p class="prose">Money the utilities owe you comes back too: when a bill is wrong, we claim the refund and stay on it until the credit posts. And none of this lands on your property managers. There's nothing to install and no data to enter. We work from the bills your utilities already send, under a one-page letter signed once.</p>
     </section>
 
-    <section class="section" aria-labelledby="monthly-title">
-      <h2 id="monthly-title">Caught on the first bill, not the twelfth.</h2>
-      <div class="prose">
-        <p>A problem found at a year-end review has already been paid for a dozen times, and some of that money is gone for good: some utilities limit how far back a refund can go, and wasted water and power can't be bought back at all. That's why we check every bill as it arrives. A leak, a doubled charge or a supply contract about to roll onto a higher price is stopped on the first or second bill, inside the same quarter, before it reaches your numbers.</p>
-        <p>We can't stop a utility from making a mistake. We can stop you from paying for it twice.</p>
-      </div>
-    </section>
 
     <section class="section" aria-labelledby="compare-title">
       <h2 id="compare-title">Not an audit firm. Not software. Not a broker.</h2>
@@ -317,6 +297,10 @@
           </tbody>
         </table>
       </div>
+      <div class="cta-inline">
+        <a class="button" href="/start/">Book a strategy call</a>
+        <p class="cta-terms">30 minutes &middot; a free check of one building &middot; findings in 7 days &middot; no obligation</p>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="start-title">
@@ -330,7 +314,9 @@
 
     <section class="cta-band" aria-labelledby="cta-title">
       <h2 id="cta-title">Find out what your portfolio is leaving on the table.</h2>
+      <p class="guarantee"><strong>Our guarantee.</strong> If, in any twelve months, what we find for a building is worth less than its fees, the next three months for that building are free.</p>
       <p><a class="button" href="/start/">Book a strategy call</a></p>
+      <p class="cta-terms">30 minutes &middot; a free check of one building &middot; findings in 7 days &middot; no obligation</p>
     </section>
   </main>
 

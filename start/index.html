@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/booking.js" defer></script>
 </head>
 <body>
   <div class="topbar"><div class="wrap"><span>Built for asset managers and owners of five or more commercial buildings.</span><a href="mailto:zak@commonwealthutilityaudit.com">zak@commonwealthutilityaudit.com</a></div></div>
@@ -35,14 +36,101 @@
       <h1>Book a strategy call</h1>
       <p class="page-lede">Thirty minutes on what utility waste is costing your portfolio in NOI, and what it would take to stop it.</p>
     </header>
-    <div class="page-body">
-      <div class="prose">
-        <p>Answer a few quick questions first so we come prepared for your portfolio, not a generic pitch. Then pick a time that suits you. The video link and a calendar invite arrive by email as soon as you book.</p>
-        <p>You'll leave the call with a clear view of where your portfolio is most likely losing money and, if it makes sense, a free check of one building already set up.</p>
-      </div>
-      <p class="placeholder">Placeholder: the intake questions and booking calendar go here.</p>
+    <div class="page-body booking">
+      <p class="book-intro">Three quick steps, about two minutes. Then pick a time, and the video link and calendar invite arrive by email straight away.</p>
+      <div class="book-progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+
+      <noscript><p class="card">This form needs JavaScript. Email <a href="mailto:zak@commonwealthutilityaudit.com">zak@commonwealthutilityaudit.com</a> and we'll find a time.</p></noscript>
+
+      <form id="book-form" novalidate>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <section class="card step" data-step="1" aria-labelledby="bk1">
+          <h2 id="bk1">About you</h2>
+          <p class="sub">So we know who we're talking to.</p>
+          <div class="row2">
+            <div><label class="q" for="first">First name</label><input id="first" name="first_name" type="text" autocomplete="given-name" required></div>
+            <div><label class="q" for="last">Last name</label><input id="last" name="last_name" type="text" autocomplete="family-name" required></div>
+          </div>
+          <label class="q" for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required>
+          <label class="q" for="phone">Mobile number</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+          <label class="q" for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization" required>
+          <label class="q" for="role">Your role</label>
+          <select id="role" name="role" required><option value="">Choose one</option>
+            <option>Owner or principal</option><option>Asset manager</option><option>CFO, controller or finance</option><option>Portfolio or regional manager</option><option>Property manager</option><option>Facilities or engineering</option><option>Other</option></select>
+          <p class="err" role="alert">Please fill in every field.</p>
+          <div class="nav"><span></span><button type="button" class="button next">Next</button></div>
+        </section>
+
+        <section class="card step" data-step="2" hidden aria-labelledby="bk2">
+          <h2 id="bk2">Your buildings</h2>
+          <p class="sub">So the call is about your portfolio, not a generic pitch.</p>
+          <label class="q" for="buildings">How many buildings do you own or manage?</label>
+          <select id="buildings" name="buildings" required><option value="">Choose one</option>
+            <option>1 to 4</option><option>5 to 10</option><option>11 to 25</option><option>26 to 100</option><option>More than 100</option></select>
+          <p class="q" id="types-q">What kind of buildings? <small>Pick any</small></p>
+          <div class="opts" data-group="types" role="group" aria-labelledby="types-q">
+            <label><input type="checkbox" name="types" value="Apartments">Apartments</label>
+            <label><input type="checkbox" name="types" value="Office">Offices</label>
+            <label><input type="checkbox" name="types" value="Senior living or healthcare">Senior living or healthcare</label>
+            <label><input type="checkbox" name="types" value="Hotels">Hotels</label>
+            <label><input type="checkbox" name="types" value="Retail or branches">Retail or branches</label>
+            <label><input type="checkbox" name="types" value="Other">Other</label>
+          </div>
+          <p class="q" id="where-q">Where are they? <small>Pick any</small></p>
+          <div class="opts" data-group="where" role="group" aria-labelledby="where-q">
+            <label><input type="checkbox" name="where" value="Virginia">Virginia</label>
+            <label><input type="checkbox" name="where" value="Washington, DC">Washington, DC</label>
+            <label><input type="checkbox" name="where" value="Maryland">Maryland</label>
+            <label><input type="checkbox" name="where" value="Elsewhere">Elsewhere</label>
+          </div>
+          <label class="q" for="pays">Who pays the utility bills?</label>
+          <select id="pays" name="who_pays" required><option value="">Choose one</option>
+            <option>We pay most of them</option><option>Tenants or residents pay their own; we pay common areas and vacant space</option><option>A mix across buildings</option><option>Not sure</option></select>
+          <label class="q" for="spend">Roughly what do they spend on utilities a year? <small>A guess is fine</small></label>
+          <select id="spend" name="annual_spend" required><option value="">Choose one</option>
+            <option>Under $100,000</option><option>$100,000 to $250,000</option><option>$250,000 to $1 million</option><option>Over $1 million</option><option>Not sure</option></select>
+          <p class="err" role="alert">Please answer each question.</p>
+          <div class="nav"><button type="button" class="link-button back">Back</button><button type="button" class="button next">Next</button></div>
+        </section>
+
+        <section class="card step" data-step="3" hidden aria-labelledby="bk3">
+          <h2 id="bk3">Make the 30 minutes count</h2>
+          <p class="sub">Two answers and we'll come prepared with what matters to you.</p>
+          <label class="q" for="goal">What would make this call worth your time?</label>
+          <select id="goal" name="goal" required><option value="">Choose one</option>
+            <option>Finding money we're owed</option><option>Lowering what we pay every month</option><option>A utility budget that holds</option>
+            <option>Taking utility reporting off my plate</option><option>Just seeing what's possible</option></select>
+          <label class="q" for="when">If it's a fit, when would you want it in place?</label>
+          <select id="when" name="timing" required><option value="">Choose one</option>
+            <option>Before our 2027 budget is final</option><option>In the next three months</option><option>Later in 2027</option><option>No timeline yet</option></select>
+          <label class="q" for="also">Anyone else who should join? <small>Optional: name and email</small></label>
+          <input id="also" name="also_invite" type="text" placeholder="For example, your controller or regional manager">
+          <label class="q" for="notes">Anything you'd like us to look at first? <small>Optional</small></label>
+          <textarea id="notes" name="notes" placeholder="A bill that went up, a building that worries you, a budget deadline"></textarea>
+          <label class="chk"><input type="checkbox" name="text_reminder" value="Yes" checked><span>Text me a reminder an hour before the call.</span></label>
+          <label class="chk"><input type="checkbox" name="commitment" value="Yes" required><span>I'll join on Google Meet at the time I pick, and if something comes up I'll reschedule from the calendar invite.</span></label>
+          <p class="err" role="alert">Please answer both questions and tick the last box.</p>
+          <div class="nav"><button type="button" class="link-button back">Back</button><button type="submit" class="button" id="book-send">Pick a time</button></div>
+          <p class="fine">Your answers are used only to prepare for the call. They're never sold or shared.</p>
+        </section>
+      </form>
+
+      <section class="card" id="book-cal" hidden tabindex="-1" aria-labelledby="bk4">
+        <h2 id="bk4">Thanks, <span class="who"></span>. Now pick a time.</h2>
+        <p class="sub">The Google Meet link and a calendar invite arrive by email as soon as you book.</p>
+        <p class="tip">Book with the same email you used here, <b class="em"></b>, so we can match your answers to your time.</p>
+        <iframe class="cal" title="Choose a time" src="about:blank" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0C7C_rmK6PnFPe3idReu416mCkkZJoupc2wR74HRot3Gb8uwu7GjXzcVYRXA-wOV0l2Dc4OuOA?gv=true"></iframe>
+        <p class="fine">Calendar not loading? <a href="https://calendar.app.google/ARdrcK2zyBEz45zH8" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+      </section>
+
+      <section class="card" id="book-later" hidden tabindex="-1" aria-labelledby="bk5">
+        <h2 id="bk5">Thanks, <span class="who"></span>.</h2>
+        <p class="sub">Monthly diagnostics is built for owners with five or more buildings, so a call might not be the best use of your time yet.</p>
+        <p>We'll email you at <b class="em"></b> within one business day with what we can do for a portfolio your size.</p>
+      </section>
+
       <p class="fine">Prefer email? Write to <a href="mailto:zak@commonwealthutilityaudit.com">zak@commonwealthutilityaudit.com</a>.</p>
-      <p class="fine">Built for asset managers and owners of five or more commercial buildings. Your answers are used only to prepare for the call, and are never sold or shared.</p>
     </div>
   </main>
 

@@ -230,11 +230,17 @@
     };
     const btn = lead.querySelector("[data-lead-send]");
     btn.disabled = true; btn.textContent = "Sending...";
+    // Five or more buildings: straight to the calendar. Fewer: a follow-up email instead.
+    const small = (form.querySelector('input[name="buildings"]:checked') || {}).value === "1-4";
     const done = () => {
-      $('[data-out="leadFirst"]', lead).textContent = d.first_name;
+      lead.querySelectorAll('[data-out="leadFirst"]').forEach((x) => { x.textContent = d.first_name; });
+      lead.querySelectorAll('[data-out="leadEmail"]').forEach((x) => { x.textContent = d.email; });
       lead.querySelector(".lead-ask").hidden = true;
-      const thanks = lead.querySelector(".lead-thanks");
+      const thanks = lead.querySelector(`.lead-thanks[data-variant="${small ? "later" : "book"}"]`);
+      const cal = thanks.querySelector("iframe[data-src]");
+      if (cal) cal.src = cal.dataset.src;
       thanks.hidden = false; thanks.focus({ preventScroll: true });
+      lead.scrollIntoView({ block: "start" });
     };
     fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(d) }).then(done, done);
   }

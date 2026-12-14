@@ -255,7 +255,9 @@ sup a { text-decoration: none; padding-inline: .1em; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) {
-  .site-header nav { display: none; }
+  .site-header .wrap { flex-wrap: wrap; height: auto; padding-block: 10px 0; row-gap: 6px; }
+  .site-header nav { order: 3; width: 100%; border-top: 1px solid var(--rule); margin-inline: -24px; padding-inline: 24px; width: calc(100% + 48px); }
+  .site-header nav ul { justify-content: space-between; gap: 12px; padding-block: 9px 7px; font-size: 15px; }
   .outcomes { grid-template-columns: 1fr 1fr; }
   .outcomes > div { border-right: 0; border-bottom: 1px solid var(--rule); }
   .proof-strip { grid-template-columns: 1fr; }
@@ -266,11 +268,50 @@ sup a { text-decoration: none; padding-inline: .1em; }
 }
 @media (max-width: 560px) {
   .outcomes { grid-template-columns: 1fr; }
-  .site-header .cta { padding: 9px 12px; font-size: 14px; white-space: nowrap; }
+  .site-header .wrap { flex-wrap: wrap; column-gap: 10px; }
+  .site-header .cta { padding: 8px 10px; font-size: 13.5px; white-space: nowrap; }
   .topbar span { display: none; }
-  .brand { font-size: 19px; }
+  .brand { font-size: 17px; gap: 9px; white-space: nowrap; }
+  .brand img { width: 34px; height: 34px; }
   .brand small { display: none; }
   .site-footer .cols { grid-template-columns: 1fr; }
   .section, .estimator { padding-block: 56px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Booking form on /start/ (from the live CUA booking page) ---------- */
+.booking { padding-block: 40px 72px; }
+.booking > * { max-width: 680px; }
+.book-intro { font-size: 18px; color: var(--ink-2); margin: 0 0 18px; }
+.book-progress { display: flex; gap: 6px; margin: 0 0 16px; }
+.book-progress i { flex: 1; height: 5px; background: var(--rule); }
+.book-progress i.on { background: var(--gold); }
+.booking .card { background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--navy); padding: 24px 26px 26px; margin: 0 0 18px; }
+.booking .card:focus { outline: none; }
+.booking h2 { font-size: 24px; margin: 0 0 4px; color: var(--navy); }
+.booking .sub { color: var(--ink-2); font-size: 15.5px; margin: 0 0 14px; }
+.booking .q { display: block; font-weight: 600; font-size: 15px; margin: 16px 0 6px; }
+.booking .q small { font-weight: 400; color: var(--ink-2); }
+.booking input[type=text], .booking input[type=email], .booking input[type=tel], .booking select, .booking textarea { width: 100%; font: inherit; font-size: 16px; padding: 11px 12px; border: 1px solid var(--rule-2); background: var(--paper); color: var(--ink); }
+.booking textarea { min-height: 76px; resize: vertical; }
+.booking [aria-invalid="true"] { border-color: var(--pen); }
+.booking .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.booking .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.booking .opts label, .booking .chk { display: flex; gap: 9px; align-items: flex-start; font-size: 15px; padding: 9px 10px; border: 1px solid var(--rule); cursor: pointer; background: var(--paper); }
+.booking .opts label:has(input:checked), .booking .chk:has(input:checked) { border-color: var(--navy); background: var(--navy-soft); }
+.booking .opts input, .booking .chk input { margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: var(--navy); }
+.booking .chk { margin-top: 10px; }
+.booking .err { color: var(--pen); font-size: 14px; margin: 12px 0 0; display: none; min-height: 0; }
+.booking .nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; }
+.booking .button:disabled { opacity: .6; cursor: wait; }
+.booking .tip { background: var(--gold-soft); padding: 10px 12px; font-size: 15px; margin: 10px 0; }
+.booking .cal, .lead-box .cal { width: 100%; height: 680px; border: 0; background: #fff; margin-top: 8px; display: block; }
+@media (max-width: 480px) { .booking .row2, .booking .opts { grid-template-columns: 1fr; } }
+
+/* ---------- Booking prompts: mid-page button, terms line, guarantee ---------- */
+.cta-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 36px; }
+.cta-terms { font-size: 14.5px; color: var(--ink-2); margin: 0; }
+.hero .cta-terms { color: rgba(255,255,255,.78); margin-top: 2px; }
+.cta-band .cta-terms { color: rgba(255,255,255,.75); margin-top: 14px; }
+.cta-band .guarantee { max-width: 62ch; font-size: 17px; color: rgba(255,255,255,.88); margin: -8px 0 26px; padding-left: 16px; border-left: 3px solid var(--gold-light); }
+.cta-band .guarantee strong { color: #fff; }
