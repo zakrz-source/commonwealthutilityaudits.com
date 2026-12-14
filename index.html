@@ -10,6 +10,8 @@
   <link rel="icon" type="image/svg+xml" href="/assets/img/mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://calendly.com">
+  <link rel="preconnect" href="https://assets.calendly.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/site.js" defer></script>
@@ -133,9 +135,15 @@
           <p class="result-sub">That's roughly <span data-out="perMonth"></span> a month, or <span data-out="perBuilding"></span> per building each year. How we got there is below.</p>
 
           <div class="lead-box" id="lead">
-            <div class="lead-ask">
-              <h3>Want your real number?</h3>
-              <p>This is an estimate from published research. Leave your details, then pick a time for a 30-minute call to set up a free check on one of your buildings and find what's actually there. No charge, whatever we find.</p>
+            <div class="lead-book" hidden>
+              <h3>Want your real number? Pick a time.</h3>
+              <p>This is an estimate from published research. A 30-minute call sets up a free check on one of your buildings, so you see what's actually there. No charge, whatever we find.</p>
+              <iframe class="cal" title="Choose a time for a strategy call" src="about:blank" data-src="https://calendly.com/zak-commonwealthutilityaudit/30min?hide_gdpr_banner=1&amp;hide_event_type_details=1"></iframe>
+              <p class="fine lead-alt">Calendar not loading? <a href="https://calendly.com/zak-commonwealthutilityaudit/30min" target="_blank" rel="noopener">Open it in a new tab</a>. &nbsp;·&nbsp; Not ready to book? <button type="button" class="link-button" data-lead-email>Email me this estimate instead</button></p>
+            </div>
+            <div class="lead-ask" hidden>
+              <h3 data-ask-title>Email me this estimate</h3>
+              <p data-ask-text>Leave your details and we'll email you this estimate, and how a free check would work, within one business day.</p>
               <div class="lead-fields">
                 <label>Name <input name="lead_name" type="text" autocomplete="name" required></label>
                 <label>Work email <input name="lead_email" type="email" autocomplete="email" required></label>
@@ -153,18 +161,12 @@
                 <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
               </div>
               <p class="error" id="lead-error" role="alert"></p>
-              <p class="lead-actions"><button type="button" class="button" data-lead-send>Get my free check</button> <span class="fine">or <a href="https://calendly.com/zak-commonwealthutilityaudit/30min">book a strategy call</a> now</span></p>
+              <p class="lead-actions"><button type="button" class="button" data-lead-send>Email me the estimate</button> <span class="fine" data-lead-back>or <button type="button" class="link-button" data-lead-cal>pick a time instead</button></span></p>
               <p class="fine">We use your details only to follow up on this estimate. They're never sold or shared.</p>
             </div>
-            <div class="lead-thanks" data-variant="book" hidden tabindex="-1">
-              <h3>Thanks, <span data-out="leadFirst"></span>. Now pick a time.</h3>
-              <p>Thirty minutes on your portfolio, and we'll choose the building for your free check. The video link and calendar invite arrive by email as soon as you book. Use the same email you gave us, <b data-out="leadEmail"></b>.</p>
-              <iframe class="cal" title="Choose a time" src="about:blank" data-src="https://calendly.com/zak-commonwealthutilityaudit/30min?hide_gdpr_banner=1"></iframe>
-              <p class="fine">Calendar not loading? <a href="https://calendly.com/zak-commonwealthutilityaudit/30min" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
-            </div>
-            <div class="lead-thanks" data-variant="later" hidden tabindex="-1">
+            <div class="lead-thanks" hidden tabindex="-1">
               <h3>Thanks, <span data-out="leadFirst"></span>.</h3>
-              <p>Monthly diagnostics is built for owners with five or more buildings, so we'll email you within one business day with what we can do for a portfolio your size.</p>
+              <p data-thanks-text></p>
             </div>
           </div>
 

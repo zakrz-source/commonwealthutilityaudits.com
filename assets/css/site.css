@@ -381,3 +381,13 @@ sup a { text-decoration: none; padding-inline: .1em; }
 .policy ul { margin: 0 0 16px; padding-left: 22px; }
 .policy li { margin-bottom: 10px; }
 .policy strong { color: var(--ink); }
+
+/* ---------- Estimator: calendar straight after the number ---------- */
+.lead-box.is-booking { max-width: none; }
+.lead-box .cal { height: 720px; border-radius: 2px; }
+.lead-box .lead-alt { margin-top: 14px; }
+.lead-box .link-button { color: #fff; padding: 0; font-size: inherit; }
+@media (max-width: 700px) {
+  .lead-box.is-booking { margin-inline: -23px; padding: 20px 16px; }
+  .lead-box .cal { width: calc(100% + 32px); margin-inline: -16px; height: 1000px; }
+}

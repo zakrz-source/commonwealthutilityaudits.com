@@ -192,14 +192,45 @@
     if (!validateSpend()) { show(1); return; }
     render(calculate());
     show("result");
+    setupLead();
   });
 
-  // ---------- Details after the number ----------
+  // ---------- After the number: calendar first, email as the fallback ----------
   const leadField = (n) => lead.querySelector(`[name="${n}"]`);
   const labelOf = (name) => {
     const el = form.querySelector(`input[name="${name}"]:checked`);
     return el ? el.parentElement.textContent.trim() : "";
   };
+  const part = (sel) => lead.querySelector(sel);
+  const isSmall = () => (form.querySelector('input[name="buildings"]:checked') || {}).value === "1-4";
+  let mode = "book";
+  function setMode(m) {
+    mode = m;
+    part(".lead-book").hidden = m !== "book";
+    part(".lead-ask").hidden = m === "book" || m === "done";
+    part(".lead-thanks").hidden = m !== "done";
+    lead.classList.toggle("is-booking", m === "book");
+    if (m === "book") {
+      const cal = part("iframe[data-src]");
+      if (cal.getAttribute("src") === "about:blank") cal.src = cal.dataset.src;
+    }
+    if (m === "small") {
+      part("[data-ask-title]").textContent = "Want your real number?";
+      part("[data-ask-text]").textContent = "Monthly diagnostics is built for portfolios of five or more buildings. Leave your details and we'll email you within one business day with what we can do for a portfolio your size.";
+      part("[data-lead-send]").textContent = "Send";
+      part("[data-lead-back]").hidden = true;
+    } else if (m === "email") {
+      part("[data-ask-title]").textContent = "Email me this estimate";
+      part("[data-ask-text]").textContent = "Leave your details and we'll email you this estimate, and how a free check would work, within one business day.";
+      part("[data-lead-send]").textContent = "Email me the estimate";
+      part("[data-lead-back]").hidden = false;
+    }
+  }
+  function setupLead() {
+    leadError.textContent = "";
+    const btn = part("[data-lead-send]"); btn.disabled = false;
+    setMode(isSmall() ? "small" : "book");
+  }
   function sendLead() {
     const need = ["lead_name", "lead_email", "lead_company", "lead_role"];
     let ok = true;
@@ -214,9 +245,10 @@
     if (leadField("website").value) return; // bot
     const name = leadField("lead_name").value.trim().split(/\s+/);
     const r = lastResult || {};
+    const small = mode === "small";
     const d = {
       submitted: new Date().toISOString(),
-      qualified: "Estimator",
+      qualified: small ? "Estimator, under 5 buildings" : "Estimator, asked for estimate by email",
       first_name: name[0],
       last_name: name.slice(1).join(" "),
       email: leadField("lead_email").value.trim(),
@@ -225,26 +257,25 @@
       buildings: labelOf("buildings"),
       types: labelOf("type"),
       annual_spend: usd.format(Math.round(r.spend || 0)),
-      notes: "Waste estimator: about " + money(r.total || 0) + " a year. Who checks the bills: " + labelOf("practice").replace(/\.$/, "") + ". Cap rate entered: " + (capInput.value || "") + "%.",
+      notes: (small ? "" : "Wants this estimate emailed (did not book). ") + "Waste estimator: about " + money(r.total || 0) + " a year. Who checks the bills: " + labelOf("practice").replace(/\.$/, "") + ". Cap rate entered: " + (capInput.value || "") + "%.",
       source: "estimator",
     };
-    const btn = lead.querySelector("[data-lead-send]");
+    const btn = part("[data-lead-send]");
     btn.disabled = true; btn.textContent = "Sending...";
-    // Five or more buildings: straight to the calendar. Fewer: a follow-up email instead.
-    const small = (form.querySelector('input[name="buildings"]:checked') || {}).value === "1-4";
     const done = () => {
-      lead.querySelectorAll('[data-out="leadFirst"]').forEach((x) => { x.textContent = d.first_name; });
-      lead.querySelectorAll('[data-out="leadEmail"]').forEach((x) => { x.textContent = d.email; });
-      lead.querySelector(".lead-ask").hidden = true;
-      const thanks = lead.querySelector(`.lead-thanks[data-variant="${small ? "later" : "book"}"]`);
-      const cal = thanks.querySelector("iframe[data-src]");
-      if (cal) cal.src = cal.dataset.src;
-      thanks.hidden = false; thanks.focus({ preventScroll: true });
+      part('[data-out="leadFirst"]').textContent = d.first_name;
+      part("[data-thanks-text]").innerHTML = small
+        ? "We'll email you within one business day with what we can do for a portfolio your size."
+        : "We'll email you this estimate, and how a free check would work, within one business day. If you'd rather talk sooner, <a href=\"" + part(".lead-alt a").href + "\">pick a time for a call</a>.";
+      setMode("done");
+      part(".lead-thanks").focus({ preventScroll: true });
       lead.scrollIntoView({ block: "start" });
     };
     fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(d) }).then(done, done);
   }
-  lead.querySelector("[data-lead-send]").addEventListener("click", sendLead);
+  part("[data-lead-send]").addEventListener("click", sendLead);
+  part("[data-lead-email]").addEventListener("click", () => { setMode("email"); leadField("lead_name").focus(); });
+  part("[data-lead-cal]").addEventListener("click", () => { setMode("book"); lead.scrollIntoView({ block: "start" }); });
 
   $("[data-restart]").addEventListener("click", () => { form.reset(); show(1); spendInput.focus(); });
 })();
