@@ -125,3 +125,19 @@ main > h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; margin: 0 0
 .price-card h2 { margin: 0 0 .5rem; font-size: 1.4rem; }
 .price-label { font-size: .9rem; color: var(--muted); margin: 0 0 .25rem; }
 .price { font-size: 1.25rem; font-weight: 700; margin: 0 0 .75rem; }
+
+/* ---------- Cost by cause panel (wireframe) ---------- */
+.cause-intro { margin-bottom: 1.5rem; }
+.cause-panel { margin: 0; border: 1px solid var(--text); padding: clamp(1rem, 3vw, 1.5rem); }
+.cause-label { font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
+.cause-panel table { border-collapse: collapse; width: 100%; min-width: 34rem; font-variant-numeric: tabular-nums; font-size: .95rem; }
+.cause-panel th, .cause-panel td { padding: .4rem .6rem; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; }
+.cause-panel th[scope="row"], .cause-panel thead th:first-child { text-align: left; }
+.cause-panel thead th { font-weight: 700; border-bottom: 2px solid var(--text); }
+.cause-panel tr.group th[scope="rowgroup"] { text-align: left; font-weight: 700; padding-top: 1.25rem; border-bottom: 2px solid var(--text); }
+.cause-panel tr.lead th, .cause-panel tr.lead td { font-weight: 700; }
+.cause-panel tr.sub th, .cause-panel tr.lf th { color: var(--muted); }
+.cause-panel tr.lf td { background: #f4f4f4; }
+.cause-panel td.flag { outline: 2px solid var(--text); outline-offset: -2px; font-weight: 700; }
+.cause-read { max-width: 44rem; margin-top: 1.25rem; }
+.cause-read p { margin: 0 0 .75rem; }
