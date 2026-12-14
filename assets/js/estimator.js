@@ -25,6 +25,9 @@
     // Asset value: no market cap rate is assumed. The visitor's own cap rate is used;
     // the field starts at 6% and the page says that's only an example.
     // Value = NOI / cap rate (definition cited to CBRE's cap rate survey on the page).
+    // Building-count choices as ranges, so the per-building figure is shown as a range
+    // rather than pretending to know the exact count.
+    buildingRanges: { "1-4": [1, 4], "5-9": [5, 9], "10-24": [10, 24], "25-99": [25, 99], "100+": [100, null] },
     practiceNotes: {
       none:   "Right now nobody checks the bills, so a wrong charge can repeat for months before anyone notices.",
       glance: "A total can look normal while a wrong charge or the wrong rate sits inside it.",
@@ -46,6 +49,13 @@
   let current = 1;
   let lastTotal = 0;
   const capInput = $("#cap");
+  const MAX_SPEND = 500e6; // sanity check on typos, not a business rule
+  // Where details go: the same Apps Script web app as the booking form (saves to the
+  // "CUA booking form responses" sheet and emails Zak). See 060 MARKETING/BOOKING FORM.
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbyIBCoPUEVJ33wY2T6k2FRajbicbIgzC_7phyPRZvymPaPKlaHWYunGBxT3_obvhiEu/exec";
+  const lead = document.getElementById("lead");
+  const leadError = document.getElementById("lead-error");
+  let lastResult = null;
 
   const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
@@ -89,8 +99,10 @@
 
   function validateSpend() {
     const n = annualSpend();
-    if (!isFinite(n) || n <= 0) {
-      spendError.textContent = "Enter a dollar amount, for example 500,000.";
+    if (!isFinite(n) || n <= 0 || n > MAX_SPEND) {
+      spendError.textContent = n > MAX_SPEND
+        ? "That's more than $500 million a year. Check the figure, or pick a monthly amount."
+        : "Enter a dollar amount, for example 500,000.";
       spendInput.setAttribute("aria-invalid", "true");
       spendInput.focus();
       return false;
@@ -102,13 +114,16 @@
 
   function calculate() {
     const spend = annualSpend();
-    const buildings = parseFloat(value("buildings")) || 1;
+    const range = ASSUMPTIONS.buildingRanges[value("buildings")] || [1, 1];
     const total = spend * ASSUMPTIONS.wasteShare;
     return {
       spend,
       total,
       perMonth: total / 12,
-      perBuilding: total / buildings,
+      perBuilding: range[1] === null
+        ? "up to " + money(total / range[0])
+        : range[0] === range[1] ? money(total / range[0])
+        : "about " + money(total / range[1]) + " to " + money(total / range[0]),
       typeNote: ASSUMPTIONS.typeNotes[value("type")] || ASSUMPTIONS.typeNotes.other,
       practiceNote: ASSUMPTIONS.practiceNotes[value("practice")] || "",
     };
@@ -119,11 +134,12 @@
     set("total", money(r.total));
     set("total2", money(r.total));
     set("perMonth", money(r.perMonth));
-    set("perBuilding", money(r.perBuilding));
+    set("perBuilding", r.perBuilding);
     set("spend", usd.format(Math.round(r.spend)));
     set("practiceNote", r.practiceNote);
     $('[data-out="typeNote"]').innerHTML = r.typeNote; // fixed strings from ASSUMPTIONS only
     lastTotal = r.total;
+    lastResult = r;
     renderAsset();
   }
 
@@ -171,10 +187,58 @@
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (current === "result") { sendLead(); return; }
+    if (current !== 3) { if (current === 1 && !validateSpend()) return; show(current + 1); return; }
     if (!validateSpend()) { show(1); return; }
     render(calculate());
     show("result");
   });
+
+  // ---------- Details after the number ----------
+  const leadField = (n) => lead.querySelector(`[name="${n}"]`);
+  const labelOf = (name) => {
+    const el = form.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.parentElement.textContent.trim() : "";
+  };
+  function sendLead() {
+    const need = ["lead_name", "lead_email", "lead_company", "lead_role"];
+    let ok = true;
+    need.forEach((n) => {
+      const el = leadField(n), v = (el.value || "").trim();
+      const good = n === "lead_email" ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : v !== "";
+      el.setAttribute("aria-invalid", good ? "false" : "true");
+      if (!good) ok = false;
+    });
+    if (!ok) { leadError.textContent = "Please fill in each field, with a valid work email."; return; }
+    leadError.textContent = "";
+    if (leadField("website").value) return; // bot
+    const name = leadField("lead_name").value.trim().split(/\s+/);
+    const r = lastResult || {};
+    const d = {
+      submitted: new Date().toISOString(),
+      qualified: "Estimator",
+      first_name: name[0],
+      last_name: name.slice(1).join(" "),
+      email: leadField("lead_email").value.trim(),
+      company: leadField("lead_company").value.trim(),
+      role: leadField("lead_role").value,
+      buildings: labelOf("buildings"),
+      types: labelOf("type"),
+      annual_spend: usd.format(Math.round(r.spend || 0)),
+      notes: "Waste estimator: about " + money(r.total || 0) + " a year. Who checks the bills: " + labelOf("practice").replace(/\.$/, "") + ". Cap rate entered: " + (capInput.value || "") + "%.",
+      source: "estimator",
+    };
+    const btn = lead.querySelector("[data-lead-send]");
+    btn.disabled = true; btn.textContent = "Sending...";
+    const done = () => {
+      $('[data-out="leadFirst"]', lead).textContent = d.first_name;
+      lead.querySelector(".lead-ask").hidden = true;
+      const thanks = lead.querySelector(".lead-thanks");
+      thanks.hidden = false; thanks.focus({ preventScroll: true });
+    };
+    fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(d) }).then(done, done);
+  }
+  lead.querySelector("[data-lead-send]").addEventListener("click", sendLead);
 
   $("[data-restart]").addEventListener("click", () => { form.reset(); show(1); spendInput.focus(); });
 })();

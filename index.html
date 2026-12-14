@@ -34,7 +34,7 @@
 
     <section class="estimator" id="estimate" aria-labelledby="est-title">
       <h2 id="est-title">How much is your portfolio leaving on the table?</h2>
-      <p class="est-intro">Three quick questions. A rough figure is fine.</p>
+      <p class="est-intro">Three quick questions, about a minute. A rough figure is fine.</p>
 
       <noscript><p>This estimator needs JavaScript. <a href="/start/">Book a strategy call</a> and we'll work out your real number instead.</p></noscript>
 
@@ -56,7 +56,7 @@
               <label><input type="radio" name="period" value="month"> a month</label>
             </span>
           </div>
-          <p class="quick-picks"><span>Or pick one (a year):</span>
+          <p class="quick-picks"><span>Not sure? Pick the closest yearly total:</span>
             <button type="button" data-pick="250000">$250K</button>
             <button type="button" data-pick="500000">$500K</button>
             <button type="button" data-pick="1000000">$1M</button>
@@ -68,19 +68,19 @@
 
         <!-- Step 2: portfolio -->
         <fieldset class="est-step" data-step="2" hidden>
-          <legend>Tell us about the portfolio</legend>
+          <legend>About your portfolio</legend>
           <div class="choice-group">
             <p class="group-label" id="bldg-label">How many buildings?</p>
             <div class="choices" role="radiogroup" aria-labelledby="bldg-label">
-              <label><input type="radio" name="buildings" value="2.5"> 1–4</label>
-              <label><input type="radio" name="buildings" value="7" checked> 5–9</label>
-              <label><input type="radio" name="buildings" value="16"> 10–24</label>
-              <label><input type="radio" name="buildings" value="50"> 25–99</label>
-              <label><input type="radio" name="buildings" value="150"> 100+</label>
+              <label><input type="radio" name="buildings" value="1-4"> 1–4</label>
+              <label><input type="radio" name="buildings" value="5-9" checked> 5–9</label>
+              <label><input type="radio" name="buildings" value="10-24"> 10–24</label>
+              <label><input type="radio" name="buildings" value="25-99"> 25–99</label>
+              <label><input type="radio" name="buildings" value="100+"> 100+</label>
             </div>
           </div>
           <div class="choice-group">
-            <p class="group-label" id="type-label">Mostly what kind?</p>
+            <p class="group-label" id="type-label">What kind, mostly?</p>
             <div class="choices" role="radiogroup" aria-labelledby="type-label">
               <label><input type="radio" name="type" value="apartments" checked> Apartments</label>
               <label><input type="radio" name="type" value="office"> Offices</label>
@@ -113,9 +113,40 @@
 
         <!-- Result -->
         <div class="est-result" data-step="result" hidden tabindex="-1">
-          <p class="result-kicker">What buildings like yours typically waste</p>
+          <p class="result-kicker">Estimated utility waste for a portfolio like yours</p>
           <p class="result-total">About <span data-out="total"></span> <span class="per">a year</span></p>
-          <p class="result-sub">That's roughly <span data-out="perMonth"></span> a month, or <span data-out="perBuilding"></span> per building each year.</p>
+          <p class="result-sub">That's roughly <span data-out="perMonth"></span> a month, or <span data-out="perBuilding"></span> per building each year. How we got there is below.</p>
+
+          <div class="lead-box" id="lead">
+            <div class="lead-ask">
+              <h3>Want your real number?</h3>
+              <p>This is an estimate from published research. Leave your details and we'll set up a free check on one of your buildings to find what's actually there. No charge, whatever we find.</p>
+              <div class="lead-fields">
+                <label>Name <input name="lead_name" type="text" autocomplete="name" required></label>
+                <label>Work email <input name="lead_email" type="email" autocomplete="email" required></label>
+                <label>Company <input name="lead_company" type="text" autocomplete="organization" required></label>
+                <label>Your role
+                  <select name="lead_role" required>
+                    <option value="">Choose one</option>
+                    <option>Owner or principal</option>
+                    <option>Asset manager</option>
+                    <option>CFO, controller or finance</option>
+                    <option>Property or portfolio manager</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+              </div>
+              <p class="error" id="lead-error" role="alert"></p>
+              <p class="lead-actions"><button type="button" class="button" data-lead-send>Get my free check</button> <span class="fine">or <a href="/start/">book a strategy call</a> now</span></p>
+              <p class="fine">We use your details only to follow up on this estimate. They're never sold or shared.</p>
+            </div>
+            <div class="lead-thanks" hidden tabindex="-1">
+              <h3>Thanks, <span data-out="leadFirst"></span>.</h3>
+              <p>We'll email you within one business day to set up the free check. If you'd rather pick a time now, book a strategy call.</p>
+              <p><a class="button" href="/start/">Book a strategy call</a></p>
+            </div>
+          </div>
 
           <div class="result-block">
             <h3>How we got this number</h3>
