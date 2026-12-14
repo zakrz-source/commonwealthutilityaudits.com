@@ -85,6 +85,7 @@
   function show(step) {
     steps.forEach((el) => { el.hidden = el.dataset.step !== String(step); });
     current = step;
+    if (step === 2) preloadCal();
     progress.hidden = step === "result";
     if (step !== "result") stepNow.textContent = step;
     const target = step === "result" ? $(".est-result") : $(`[data-step="${step}"] legend`);
@@ -204,16 +205,19 @@
   const part = (sel) => lead.querySelector(sel);
   const isSmall = () => (form.querySelector('input[name="buildings"]:checked') || {}).value === "1-4";
   let mode = "book";
+  // Start the calendar loading as soon as someone gets past the first question,
+  // so it's ready by the time their number appears.
+  function preloadCal() {
+    const cal = part("iframe[data-src]");
+    if (cal.getAttribute("src") === "about:blank") cal.src = cal.dataset.src;
+  }
   function setMode(m) {
     mode = m;
     part(".lead-book").hidden = m !== "book";
     part(".lead-ask").hidden = m === "book" || m === "done";
     part(".lead-thanks").hidden = m !== "done";
     lead.classList.toggle("is-booking", m === "book");
-    if (m === "book") {
-      const cal = part("iframe[data-src]");
-      if (cal.getAttribute("src") === "about:blank") cal.src = cal.dataset.src;
-    }
+    if (m === "book") preloadCal();
     if (m === "small") {
       part("[data-ask-title]").textContent = "Want your real number?";
       part("[data-ask-text]").textContent = "Monthly diagnostics is built for portfolios of five or more buildings. Leave your details and we'll email you within one business day with what we can do for a portfolio your size.";
