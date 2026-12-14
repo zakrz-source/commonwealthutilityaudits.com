@@ -1,4 +1,4 @@
-/* Meter & Margin (placeholder name) — site styles.
+/* Meter + Margin (placeholder name) — site styles.
    Look taken from the current Commonwealth Utility Audit site (commonwealthutilityaudit.com):
    warm off-white, navy and gold, Source Serif 4 headings over Source Sans 3 text,
    a photo hero, a paper strip of proof points, alternating paper bands, navy footer. */
@@ -316,3 +316,55 @@ sup a { text-decoration: none; padding-inline: .1em; }
 .cta-band .guarantee { max-width: 62ch; font-size: 17px; color: rgba(255,255,255,.88); margin: -8px 0 26px; padding-left: 16px; border-left: 3px solid var(--gold-light); }
 .cta-band .guarantee strong { color: #fff; }
 
+
+/* ---------- Sample monthly note page ---------- */
+.doc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0 0 24px; }
+.doc { max-width: 860px; background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 1px 0 var(--rule), 0 18px 40px -28px rgba(14,29,55,.35); padding: clamp(22px, 4vw, 44px); }
+.doc-flag { margin: 0 0 22px; padding: 8px 12px; background: var(--gold-soft); color: var(--ink); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.doc-head { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; border-bottom: 2px solid var(--navy); padding-bottom: 16px; }
+.doc-kicker { margin: 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.doc-head h2 { font-size: 30px; margin: 4px 0 4px; }
+.doc-meta { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+.doc-brand { margin: 0; display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 600; font-size: 17px; white-space: nowrap; }
+.doc-kpis { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); margin: 22px 0 8px; }
+.doc-kpis div { padding: 14px 16px; border-right: 1px solid var(--rule); display: flex; flex-direction: column; gap: 2px; }
+.doc-kpis div:last-child { border-right: 0; background: var(--navy-soft); }
+.doc-kpis span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+.doc-kpis b { font-family: var(--serif); font-size: 24px; color: var(--navy); }
+.doc-kpis small { font-size: 13.5px; color: var(--ink-2); }
+.doc-sec { padding: 20px 0 4px; border-bottom: 1px solid var(--rule); padding-bottom: 18px; }
+.doc-sec h3 { font-size: 19px; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; }
+.doc-sec h3 span { font-size: 15px; color: var(--gold); }
+.doc-sec p { margin: 0; color: var(--ink-2); max-width: 68ch; }
+.doc-sec b { color: var(--pen); }
+.doc-table { width: 100%; border-collapse: collapse; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+.doc-table th, .doc-table td { padding: 9px 8px; border-bottom: 1px solid var(--rule); text-align: left; font-weight: 400; vertical-align: top; }
+.doc-table th small { display: inline; color: var(--ink-2); font-size: 14px; }
+.doc-table th small::before { content: " \00B7  "; }
+.doc-table td { text-align: right; white-space: nowrap; font-weight: 600; }
+.doc-table tr.hi th, .doc-table tr.hi td { background: var(--gold-soft); font-weight: 700; }
+.doc-table tfoot th, .doc-table tfoot td { font-weight: 700; border-bottom: 3px double var(--ink); }
+.doc-budget thead th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); font-weight: 700; text-align: right; border-bottom: 2px solid var(--rule-2); }
+.doc-budget thead th:first-child { text-align: left; }
+.doc-list { margin: 0; padding-left: 20px; color: var(--ink-2); }
+.doc-list li { margin-bottom: 6px; }
+.doc-list strong { color: var(--ink); }
+.doc-quote blockquote { margin: 0; padding: 12px 16px; border-left: 3px solid var(--navy); background: var(--bg); font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink); }
+.doc-foot { margin: 18px 0 0; font-size: 13px; color: var(--ink-2); }
+@media (max-width: 700px) {
+  .doc-head { flex-direction: column; }
+  .doc-kpis { grid-template-columns: 1fr; }
+  .doc-kpis div { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .doc-budget { font-size: 13.5px; }
+  .doc-budget th, .doc-budget td { padding-inline: 5px; }
+  .doc { padding: 18px 14px; }
+}
+@media print {
+  .topbar, .site-header, .page-head, .doc-actions, .cta-band, .site-footer { display: none !important; }
+  body { background: #fff; font-size: 12.5px; }
+  .page-body { padding: 0 !important; }
+  .doc { border: 0; box-shadow: none; padding: 0; max-width: none; }
+  .doc-sec { break-inside: avoid; padding: 10px 0; }
+}
+.sample-link { margin: 18px 0 0; font-weight: 600; }
+.sample-link a::after { content: " \2192"; }
