@@ -402,11 +402,11 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.02em; }
 .button, .site-header .cta, .hero .hero-actions a:not(.button) { font-family: var(--serif); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: 14px; }
 .site-header { border-bottom: 3px solid var(--navy); }
 
-/* wordmark: inline SVG, ink spans 0 to 200 on both lines. every letter of both lines has its own x so the spacing is fixed, not left to the browser */
+/* wordmark: inline SVG, ink spans 0 to 200 on both lines. SURGE is scaled to fit with textLength; each DIAGNOSTICS letter has its own x so the spacing is fixed, not left to the browser */
 .wm { display: block; height: 34px; width: auto; aspect-ratio: 200 / 52; flex: none; fill: currentColor; overflow: visible; }
-.wm text { font-family: var(--serif); font-weight: 800; font-stretch: 100%; letter-spacing: 0; } /* one font for both lines: Archivo 800, normal width */
-.wm .wm-1 { font-size: 45.4px; }
-.wm .wm-2 { font-size: 15.8px; }
+.wm text { font-family: var(--serif); letter-spacing: 0; }
+.wm .wm-1 { font-size: 45.4px; font-weight: 900; font-stretch: 118%; }
+.wm .wm-2 { font-size: 15.8px; font-weight: 800; font-stretch: 100%; }
 .brand { font-family: var(--serif); gap: 11px; }
 .brand img, .site-footer .f-brand img { width: 46px; height: 46px; }
 .site-footer .f-brand { font-family: var(--serif); }
