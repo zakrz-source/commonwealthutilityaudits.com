@@ -402,20 +402,19 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.02em; }
 .button, .site-header .cta, .hero .hero-actions a:not(.button) { font-family: var(--serif); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: 14px; }
 .site-header { border-bottom: 3px solid var(--navy); }
 
-/* wordmark: SURGE big, DIAGNOSTICS small and tracked to the same width */
-.wm { display: inline-flex; flex-direction: column; font-family: var(--serif); text-transform: uppercase; line-height: .9; color: inherit; }
-.wm-1 { font-weight: 900; font-stretch: 118%; font-size: 30px; letter-spacing: -.01em; }
-.wm-2 { font-weight: 800; font-stretch: 100%; font-size: 10.4px; letter-spacing: .34em; margin-top: 4px; margin-right: -.34em; }
+/* wordmark: inline SVG; textLength pins SURGE and DIAGNOSTICS to the same ink width (0 to 200) in every browser; x offsets cancel the side bearings */
+.wm { display: block; height: 34px; width: auto; aspect-ratio: 200 / 52; flex: none; fill: currentColor; overflow: visible; }
+.wm text { font-family: var(--serif); }
+.wm .wm-1 { font-size: 45.4px; font-weight: 900; font-stretch: 118%; }
+.wm .wm-2 { font-size: 15.8px; font-weight: 800; font-stretch: 100%; letter-spacing: 8.5px; }
 .brand { font-family: var(--serif); gap: 11px; }
-.brand img { width: 46px; height: 46px; }
+.brand img, .site-footer .f-brand img { width: 46px; height: 46px; }
 .site-footer .f-brand { font-family: var(--serif); }
-.site-footer .f-brand img { width: 46px; height: 46px; }
-.doc-brand .wm-1 { font-size: 24px; }
-.doc-brand .wm-2 { font-size: 8.3px; }
+.doc-brand .wm { height: 27px; }
+.doc-brand img { width: 36px; height: 36px; }
 @media (max-width: 520px) {
   .brand img { width: 38px; height: 38px; }
-  .wm-1 { font-size: 24px; }
-  .wm-2 { font-size: 8.3px; margin-top: 3px; }
+  .brand .wm { height: 27px; }
 }
 @media (max-width: 520px) {
   .site-header .cta-long { display: none; }

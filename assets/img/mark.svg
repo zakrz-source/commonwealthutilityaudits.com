@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Surge Diagnostics mark">
+  <defs><clipPath id="tip"><rect x="0" y="0" width="100" height="36"/></clipPath></defs>
   <rect width="100" height="100" fill="#14284B"/>
-  <polyline points="8,64 30,64 40,54 51,27 64,80 72,64 92,64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round" stroke-linecap="butt"/>
-  <circle cx="51" cy="25" r="9" fill="#D9A92B"/>
+  <polyline points="0,62 30,62 46,26 60,82 70,62 100,62" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="12" stroke-linecap="butt"/>
+  <polyline points="0,62 30,62 46,26 60,82 70,62 100,62" fill="none" stroke="#D9A92B" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="12" stroke-linecap="butt" clip-path="url(#tip)"/>
 </svg>
