@@ -402,22 +402,37 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.02em; }
 .button, .site-header .cta, .hero .hero-actions a:not(.button) { font-family: var(--serif); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: 14px; }
 .site-header { border-bottom: 3px solid var(--navy); }
 
-/* wordmark: inline SVG, ink spans 0 to 200 on both lines. SURGE is scaled to fit with textLength; each DIAGNOSTICS letter has its own x so the spacing is fixed, not left to the browser */
-.wm { display: block; height: 34px; width: auto; aspect-ratio: 200 / 52; flex: none; fill: currentColor; overflow: visible; }
-.wm text { font-family: var(--serif); letter-spacing: 0; }
-.wm .wm-1 { font-size: 45.4px; font-weight: 900; font-stretch: 118%; }
-.wm .wm-2 { font-size: 15.8px; font-weight: 800; font-stretch: 100%; }
+/* wordmark (brutalist, 14 Dec): inline SVG, ink spans 0 to 200 on both lines.
+   SURGE: Archivo 900 at its widest, scaled to fit with textLength.
+   DIAGNOSTICS: Space Mono Bold knocked out of a solid bar; every letter has a fixed x on an even pitch. */
+.wm { display: block; height: 39px; width: auto; aspect-ratio: 200 / 59.4; flex: none; fill: currentColor; overflow: visible; --wm-knock: var(--paper); }
+.wm text { letter-spacing: 0; }
+.wm .wm-1 { font-family: var(--serif); font-size: 43.48px; font-weight: 900; font-stretch: 125%; }
+.wm .wm-2 { font-family: "Space Mono", "Courier New", monospace; font-size: 15px; font-weight: 700; fill: var(--wm-knock); }
+.site-footer .wm { --wm-knock: var(--navy-2); }
 .brand { font-family: var(--serif); gap: 11px; }
 .brand img, .site-footer .f-brand img { width: 46px; height: 46px; }
 .site-footer .f-brand { font-family: var(--serif); }
-.doc-brand .wm { height: 27px; }
+.doc-brand .wm { height: 31px; }
 .doc-brand img { width: 36px; height: 36px; }
 @media (max-width: 520px) {
   .brand img { width: 38px; height: 38px; }
-  .brand .wm { height: 27px; }
+  .brand .wm { height: 31px; }
 }
 @media (max-width: 520px) {
   .site-header .cta-long { display: none; }
   .site-header .wrap { flex-wrap: wrap; }
   .site-header .cta { padding: 9px 12px; font-size: 12.5px; letter-spacing: .04em; }
+}
+
+/* nav links as buttons (14 Dec): outlined boxes so they read as clickable; the CTA stays the filled one */
+.site-header nav ul { gap: 8px; }
+.site-header nav a { display: block; padding: 9px 14px; border: 2px solid var(--navy); color: var(--navy); background: var(--paper); font-family: var(--serif); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; line-height: 1.1; transition: background .12s, color .12s; }
+.site-header nav a:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.site-header nav a[aria-current="page"] { background: var(--navy-soft); border-color: var(--navy); box-shadow: inset 0 -3px 0 var(--gold); }
+.site-header nav a[aria-current="page"]:hover { background: var(--navy); color: #fff; }
+.site-header nav a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 900px) {
+  .site-header nav ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-block: 10px; }
+  .site-header nav a { text-align: center; padding: 10px 6px; font-size: 12.5px; }
 }
