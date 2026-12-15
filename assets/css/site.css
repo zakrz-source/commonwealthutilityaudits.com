@@ -581,3 +581,17 @@ a { color:#315D7C; }
  .founder { gap:22px; }
  .cta-band { padding-block:58px; }
 }
+
+/* Nav links as outlined buttons (14 Dec 2026, Zak asked) */
+.site-header nav ul { gap:10px; }
+.site-header nav a { padding:10px 18px; border:1px solid #B8C2CB; border-radius:2px; background:#fff; color:var(--navy); box-shadow:none; transition:background .2s,border-color .2s,color .2s; }
+.site-header nav a:hover { background:#EAF0F4; border-color:var(--navy); color:var(--navy); box-shadow:none; }
+.site-header nav a[aria-current=page], .site-header nav a[aria-current=page]:hover { background:#EAF0F4; border:1px solid #47708E; color:#315D7C; box-shadow:none; }
+@media(max-width:900px) {
+ .site-header nav ul { justify-content:flex-start; gap:8px; }
+ .site-header nav a { padding:8px 14px; border:1px solid #B8C2CB; }
+}
+@media(max-width:600px) {
+ .site-header nav ul { justify-content:flex-start; gap:6px; }
+ .site-header nav a { padding:7px 11px; }
+}
