@@ -402,22 +402,21 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.02em; }
 .button, .site-header .cta, .hero .hero-actions a:not(.button) { font-family: var(--serif); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: 14px; }
 .site-header { border-bottom: 3px solid var(--navy); }
 
-/* wordmark (brutalist, 14 Dec): inline SVG, ink spans 0 to 200 on both lines.
-   SURGE: Archivo 900 at its widest, scaled to fit with textLength.
-   DIAGNOSTICS: Space Mono Bold knocked out of a solid bar; every letter has a fixed x on an even pitch. */
-.wm { display: block; height: 39px; width: auto; aspect-ratio: 200 / 59.4; flex: none; fill: currentColor; overflow: visible; --wm-knock: var(--paper); }
-.wm text { letter-spacing: 0; }
-.wm .wm-1 { font-family: var(--serif); font-size: 43.48px; font-weight: 900; font-stretch: 125%; }
-.wm .wm-2 { font-family: "Space Mono", "Courier New", monospace; font-size: 15px; font-weight: 700; fill: var(--wm-knock); }
+/* wordmark (14 Dec): Archivo Black on both lines; ink spans 0 to 200.
+   SURGE is fitted with textLength; DIAGNOSTICS is knocked out of a solid bar the same width, every letter at a fixed x. */
+.wm { display: block; height: 35px; width: auto; aspect-ratio: 200 / 65; flex: none; fill: currentColor; overflow: visible; --wm-knock: var(--paper); }
+.wm text { font-family: "Archivo Black", "Arial Black", Helvetica, Arial, sans-serif; font-weight: 400; letter-spacing: 0; }
+.wm .wm-1 { font-size: 52.9px; }
+.wm .wm-2 { font-size: 14px; fill: var(--wm-knock); }
 .site-footer .wm { --wm-knock: var(--navy-2); }
 .brand { font-family: var(--serif); gap: 11px; }
 .brand img, .site-footer .f-brand img { width: 46px; height: 46px; }
 .site-footer .f-brand { font-family: var(--serif); }
-.doc-brand .wm { height: 31px; }
+.doc-brand .wm { height: 28px; }
 .doc-brand img { width: 36px; height: 36px; }
 @media (max-width: 520px) {
   .brand img { width: 38px; height: 38px; }
-  .brand .wm { height: 31px; }
+  .brand .wm { height: 28px; }
 }
 @media (max-width: 520px) {
   .site-header .cta-long { display: none; }
