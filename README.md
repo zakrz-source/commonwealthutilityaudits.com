@@ -1,6 +1,6 @@
-# commonwealthutilityaudits.com
+# surgediagnostics.com
 
-The company website: plain static HTML, CSS and JS, with no build step. It's hosted on GitHub Pages and publishes from `main`.
+The Surge Diagnostics website (moved here from commonwealthutilityaudits.com on 14 Dec 2026; the old address forwards here from a separate repo, zakrz-source/commonwealthutilityaudits-redirect): plain static HTML, CSS and JS, with no build step. It's hosted on GitHub Pages and publishes from `main`.
 
 ## Layout
 
@@ -40,7 +40,7 @@ Then open http://127.0.0.1:8793
 - `<meta name="robots" content="noindex, nofollow">` in every page
 - `robots.txt` set to `Disallow: /`
 
-## DNS (Namecheap → GitHub Pages)
+## DNS for surgediagnostics.com (Namecheap → GitHub Pages)
 
 | Type  | Host | Value                   |
 |-------|------|-------------------------|
