@@ -595,3 +595,9 @@ a { color:#315D7C; }
  .site-header nav ul { justify-content:flex-start; gap:6px; }
  .site-header nav a { padding:7px 11px; }
 }
+
+/* Nav buttons, stronger (14 Dec 2026): filled, blue border, slight shadow so they read as clickable */
+.site-header nav a { background:#EAF0F4; border:1px solid #6488A5; color:var(--navy); box-shadow:0 1px 2px rgba(16,42,67,.12); cursor:pointer; }
+.site-header nav a:hover { background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:0 2px 6px rgba(16,42,67,.2); }
+.site-header nav a[aria-current=page], .site-header nav a[aria-current=page]:hover { background:#fff; border:1px solid var(--navy); color:var(--navy); box-shadow:inset 0 -3px 0 var(--navy); }
+@media(max-width:900px) { .site-header nav a { border:1px solid #6488A5; } }
